@@ -1,27 +1,27 @@
 {
   "service": "Arcana Chess Data Cloud",
   "version": "1.0",
-  "updated_at": "2026-12-08T07:30:33Z",
-  "latest_issue": 1674,
-  "latest_issue_date": "2026-12-08",
-  "total_games": 3652681,
+  "updated_at": "2026-12-15T16:02:45Z",
+  "latest_issue": 1675,
+  "latest_issue_date": "2026-12-15",
+  "total_games": 3660602,
   "master_database": {
-    "version_issue": 1674,
-    "size_mb": 819.2,
+    "version_issue": 1675,
+    "size_mb": 821.0,
     "format": "sqlite3+zstd",
-    "download_url": "https://github.com/orlsm87/arcana-chess-data/releases/download/v1674/arcana_twic_master.db.zst",
-    "sha256": "905d4912c74ab5bc530f95766aaebdb90e60404401d97d3331d2cc55b199400a"
+    "download_url": "https://github.com/orlsm87/arcana-chess-data/releases/download/v1675/arcana_twic_master.db.zst",
+    "sha256": "d7097d3bc42c3da51e9cde12c64da13d6d23cf02d30fdbb412d2fabb7702c5dc"
   },
   "master_pgn": {
-    "version_issue": 1674,
-    "size_mb": 790.9,
+    "version_issue": 1675,
+    "size_mb": 792.7,
     "format": "pgn+zip",
-    "download_url": "https://github.com/orlsm87/arcana-chess-data/releases/download/v1674/arcana_twic_master.pgn.zip",
-    "sha256": "a7f48bf132af96e4a8ddc3a08cd186ac09dd498ee03ac640629b99e0fb5b854a"
+    "download_url": "https://github.com/orlsm87/arcana-chess-data/releases/download/v1675/arcana_twic_master.pgn.zip",
+    "sha256": "4faeaf53e074362931cde039de96fdeaea00a33cc36e161b7d485fefe5b32fdf"
   },
   "weekly_delta": {
-    "issue": 1674,
-    "games_count": 8646,
-    "download_url": "https://github.com/orlsm87/arcana-chess-data/releases/download/v1674/twic_1674.zip"
+    "issue": 1675,
+    "games_count": 7921,
+    "download_url": "https://github.com/orlsm87/arcana-chess-data/releases/download/v1675/twic_1675.zip"
   }
 }
