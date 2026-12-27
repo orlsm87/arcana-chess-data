@@ -1,5 +1,4 @@
 import datetime
-import io
 import json
 from pathlib import Path
 import sqlite3
@@ -55,6 +54,7 @@ class TestBroadcasts(unittest.TestCase):
         with zstandard.open(next(self.root.glob('*.db.zst')), 'rb') as f:
             (self.root/'test.db').write_bytes(f.read())
         with sqlite3.connect(self.root/'test.db') as db:
+            self.assertEqual(db.execute('PRAGMA journal_mode').fetchone()[0], 'delete')
             self.assertEqual(db.execute('SELECT COUNT(*) FROM games WHERE twic_issue=202512').fetchone()[0], 2)
             self.assertEqual(db.execute("SELECT value FROM metadata WHERE key='license'").fetchone()[0], 'CC-BY-SA-4.0')
 

@@ -56,13 +56,13 @@ def build(month, archive, checksum, out):
                 conn.executemany('INSERT INTO metadata(key,value) VALUES (?,?)', metadata.items())
             if conn.execute('PRAGMA integrity_check').fetchone()[0] != 'ok':
                 raise ValueError('SQLite integrity check failed')
+        pgn = folder / (name + '.pgn')
+        if db.export_master_pgn(str(pgn)) != count:
+            raise ValueError('Export count mismatch')
         db.checkpoint()
         with closing(db.get_connection()) as conn:
             if conn.execute('PRAGMA journal_mode=DELETE').fetchone()[0] != 'delete':
                 raise RuntimeError('Monthly snapshots must be readable without WAL sidecars')
-        pgn = folder / (name + '.pgn')
-        if db.export_master_pgn(str(pgn)) != count:
-            raise ValueError('Export count mismatch')
         bundle = folder / (name + '.pgn.zip')
         with zipfile.ZipFile(bundle, 'w', zipfile.ZIP_DEFLATED) as z:
             z.write(pgn, pgn.name)

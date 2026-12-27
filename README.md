@@ -2,9 +2,7 @@
 
 [Archivos mensuales de Lichess Broadcasts, licencia y uso local](BROADCASTS.md)
 
-Plataforma serverless y pipeline automatizado con **coste de infraestructura de $0/mes** para recopilar, sanitizar, indexar y distribuir las partidas históricas y semanales de **The Week in Chess (TWIC)**.
-
-Diseñado para alimentar a la estación de trabajo de ajedrez nativa para macOS **Arcana Chess Studio** y brindar a la comunidad ajedrecística internacional una base de datos maestra en **SQLite + Zstandard** de calidad profesional sin barreras de pago.
+Arcana Chess Data prepara archivos PGN y SQLite para Arcana Chess Studio. Cada colección se distribuye por separado. Los permisos de uso dependen de la fuente. La licencia MIT del código no otorga derechos sobre las partidas de terceros.
 
 ---
 
