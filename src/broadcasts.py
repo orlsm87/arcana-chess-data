@@ -57,6 +57,9 @@ def build(month, archive, checksum, out):
             if conn.execute('PRAGMA integrity_check').fetchone()[0] != 'ok':
                 raise ValueError('SQLite integrity check failed')
         db.checkpoint()
+        with closing(db.get_connection()) as conn:
+            if conn.execute('PRAGMA journal_mode=DELETE').fetchone()[0] != 'delete':
+                raise RuntimeError('Monthly snapshots must be readable without WAL sidecars')
         pgn = folder / (name + '.pgn')
         if db.export_master_pgn(str(pgn)) != count:
             raise ValueError('Export count mismatch')

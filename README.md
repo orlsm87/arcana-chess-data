@@ -1,5 +1,7 @@
 # ♟️ Arcana Chess Data Cloud
 
+[Archivos mensuales de Lichess Broadcasts, licencia y uso local](BROADCASTS.md)
+
 Plataforma serverless y pipeline automatizado con **coste de infraestructura de $0/mes** para recopilar, sanitizar, indexar y distribuir las partidas históricas y semanales de **The Week in Chess (TWIC)**.
 
 Diseñado para alimentar a la estación de trabajo de ajedrez nativa para macOS **Arcana Chess Studio** y brindar a la comunidad ajedrecística internacional una base de datos maestra en **SQLite + Zstandard** de calidad profesional sin barreras de pago.
@@ -8,7 +10,7 @@ Diseñado para alimentar a la estación de trabajo de ajedrez nativa para macOS 
 
 ## Catálogos y sincronización v2
 
-Cada proveedor tiene su propio archivo SQLite, origen, licencia y secuencia de lotes. Los identificadores de partida son locales a su fuente. Los registros de Lichess son configuraciones para futuras importaciones. El trabajo programado solo actualiza TWIC. Su permiso de redistribución sigue pendiente.
+Cada proveedor tiene su propio archivo SQLite, origen, licencia y secuencia de lotes. Los identificadores de partida son locales a su fuente. Lichess Broadcasts se actualiza por meses. Lichess Online todavía no se importa. La automatización semanal de TWIC es independiente y su permiso de redistribución sigue pendiente.
 
 Para consultar dos bases ya instaladas o generar una copia local opcional, desde la raíz del repositorio se puede ejecutar este código en Python.
 

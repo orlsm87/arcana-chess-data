@@ -1100,3 +1100,14 @@ body:has(#studio-dialog[open]) { overflow: hidden; }
   .scope-card { padding: 24px 20px; }
   .scope-grid { grid-template-columns: 1fr; }
 }
+
+#broadcasts { margin-top: 24px; }
+#broadcasts[hidden] { display: none; }
+.broadcast-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; }
+.broadcast-controls select { padding: 10px; font: inherit; color: inherit; background: var(--bg-card); border: 1px solid var(--border-accent); border-radius: var(--radius-sm); }
+.broadcast-controls strong { margin-right: auto; }
+.broadcast-credit { margin-top: 18px; font-size: .85rem; line-height: 1.7; }
+.broadcast-credit a { color: var(--cyan); }
+@media (max-width: 600px) {
+  .broadcast-controls > * { width: 100%; }
+}

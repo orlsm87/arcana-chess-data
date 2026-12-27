@@ -47,12 +47,12 @@ class MasterDatabase:
         with open(SCHEMA_PATH, "r", encoding="utf-8") as f:
             ddl = f.read()
 
-        with self.get_connection() as conn:
+        with closing(self.get_connection()) as conn:
             conn.executescript(ddl)
 
     def is_issue_processed(self, issue: int) -> bool:
         """Checks if a TWIC issue has already been indexed."""
-        with self.get_connection() as conn:
+        with closing(self.get_connection()) as conn:
             cur = conn.cursor()
             cur.execute("SELECT 1 FROM processed_issues WHERE issue = ?", (issue,))
             return cur.fetchone() is not None
@@ -120,7 +120,7 @@ class MasterDatabase:
 
     def get_stats(self) -> Dict:
         """Returns key metrics from the database."""
-        with self.get_connection() as conn:
+        with closing(self.get_connection()) as conn:
             cur = conn.cursor()
             cur.execute("SELECT COUNT(*) FROM games")
             total_games = cur.fetchone()[0]
@@ -156,7 +156,7 @@ class MasterDatabase:
         out_path = Path(output_pgn_path)
         out_path.parent.mkdir(parents=True, exist_ok=True)
 
-        with self.get_connection() as conn, open(out_path, "w", encoding="utf-8") as f:
+        with closing(self.get_connection()) as conn, open(out_path, "w", encoding="utf-8") as f:
             cur = conn.cursor()
             cur.execute("SELECT pgn FROM games ORDER BY id ASC")
             count = 0

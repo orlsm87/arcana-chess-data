@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Arcana Chess Data Cloud | Plataforma Global de Datos de TWIC</title>
-  <meta name="description" content="Base de datos maestra de ajedrez mundial The Week in Chess (TWIC) pre-indexada en SQLite + Zstandard. Actualizaciones automáticas semanales con coste $0/mes para Arcana Chess Studio.">
+  <title>Arcana Chess Data Cloud | Catálogos de ajedrez</title>
+  <meta name="description" content="Descarga los archivos mensuales de Lichess Broadcasts y consulta la colección semanal de TWIC en PGN y SQLite.">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <link rel="stylesheet" href="styles.css?v=1676.2">
+  <link rel="stylesheet" href="styles.css?v=broadcasts-1">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -26,7 +26,7 @@
         <span class="brand-icon">♟️</span>
         <div class="brand-text">
           <span class="brand-title">ARCANA <span class="brand-badge">DATA CLOUD</span></span>
-          <span class="brand-sub">TWIC Engine & Pipeline</span>
+          <span class="brand-sub">Chess Data Cloud</span>
         </div>
       </div>
       <nav class="nav-links">
@@ -293,6 +293,22 @@
           </div>
         </div>
       </div>
+      <article class="download-card" id="broadcasts" hidden>
+        <h3>Lichess Broadcasts</h3>
+        <p data-i18n="broadcast_description"></p>
+        <div class="broadcast-controls">
+          <label for="broadcast-month" data-i18n="broadcast_month"></label>
+          <select id="broadcast-month"></select>
+          <strong id="broadcast-count" aria-live="polite"></strong>
+          <a class="btn btn-secondary" id="broadcast-pgn"></a>
+          <a class="btn btn-secondary" id="broadcast-db"></a>
+        </div>
+        <div class="broadcast-credit">
+          <a href="https://database.lichess.org/#broadcasts">Lichess Broadcasts</a> ·
+          <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> ·
+          <a href="broadcasts.json" data-i18n="broadcast_manifest"></a>
+        </div>
+      </article>
     </div>
   </section>
 
@@ -364,10 +380,10 @@
         <div class="attr-content">
           <h3 data-i18n="attr_title">Reconocimiento Formal y Ética: The Week in Chess (TWIC)</h3>
           <p data-i18n="attr_p1">
-            <strong>Arcana Chess Data Cloud</strong> es un proyecto independiente y complementario que no busca reemplazar a <em>The Week in Chess</em>, sino facilitar su indexación para clientes de escritorio modernos.
+            <strong>Arcana Chess Data Cloud</strong> es un proyecto independiente. Cada colección conserva su procedencia y sus condiciones de uso.
           </p>
           <p data-i18n="attr_p2">
-            Todas las partidas son recopiladas originalmente por el periodista ajedrecístico <strong>Mark Crowther</strong>, quien ha mantenido TWIC de forma ininterrumpida desde 1994. Reconocemos profundamente su labor histórica para la cultura ajedrecística mundial.
+            La colección TWIC procede del trabajo del periodista de ajedrez <strong>Mark Crowther</strong>, quien ha mantenido TWIC de forma ininterrumpida desde 1994. Reconocemos profundamente su labor histórica para la cultura ajedrecística mundial.
           </p>
           <div class="attr-links">
             <a href="https://theweekinchess.com" target="_blank" class="attr-btn" data-i18n="attr_btn_visit">Visitar theweekinchess.com</a>
@@ -386,7 +402,7 @@
         <p data-i18n="footer_sub">Infraestructura serverless de costo $0/mes para la comunidad global de ajedrez.</p>
       </div>
       <div class="footer-right">
-        <p><span data-i18n="footer_license">Licencia de código abierto MIT</span> • <span data-i18n="footer_for">Diseñado para</span> <strong style="color: var(--cyan);">Arcana Chess Studio</strong></p>
+        <p><span data-i18n="footer_license">Código bajo licencia MIT · Los datos tienen licencias independientes</span> • <span data-i18n="footer_for">Diseñado para</span> <strong style="color: var(--cyan);">Arcana Chess Studio</strong></p>
       </div>
     </div>
   </footer>
@@ -401,6 +417,6 @@
           </div>
   </dialog>
 
-  <script src="app.js?v=1676.2"></script>
+  <script src="app.js?v=broadcasts-1"></script>
 </body>
 </html>

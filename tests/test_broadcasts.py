@@ -87,3 +87,23 @@ class TestBroadcasts(unittest.TestCase):
             b.sync(path, 1, True)
             publish.assert_called_once()
         self.assertEqual(json.loads(path.read_text())['total_games'], 2)
+
+    def test_local_library(self):
+        from src import assemble_broadcasts as a
+        from src.database.catalog import library, BROADCASTS
+        from shutil import copyfile
+        months = ['2025-12','2026-01']
+        items = {}
+        for month in months:
+            item = b.build(month, self.archive, self.sha, self.root)
+            for name, info in item['files'].items():
+                info['download_url'] = 'https://github.com/orlsm87/arcana-chess-data/releases/download/test/' + name
+            items[month] = item
+        catalog = dict(source=BROADCASTS.key, license=BROADCASTS.license, months=items)
+        with patch.object(a, 'download', lambda url, dest: copyfile(self.root/Path(url).name, dest)):
+            a.assemble(catalog, months, self.root)
+            with self.assertRaises(FileExistsError):
+                a.assemble(catalog, months, self.root)
+        with library(self.root,[BROADCASTS]) as conn:
+            self.assertEqual(conn.execute('SELECT batch,count(*) FROM all_games GROUP BY batch ORDER BY batch').fetchall(),
+                             [(202512,2),(202601,2)])

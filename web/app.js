@@ -36,8 +36,8 @@ const DEFAULT_MANIFEST = {
 // Full Bilingual Dictionary
 const TRANSLATIONS = {
   es: {
-    page_title: "Arcana Chess Data Cloud | Plataforma Global de Datos de TWIC",
-    page_meta: "Base de datos maestra de ajedrez mundial The Week in Chess (TWIC) pre-indexada en SQLite + Zstandard. Actualizaciones automáticas semanales con coste $0/mes para Arcana Chess Studio.",
+    page_title: "Arcana Chess Data Cloud | Catálogos de ajedrez",
+    page_meta: "Descarga los archivos mensuales de Lichess Broadcasts y consulta la colección semanal de TWIC en PGN y SQLite.",
     nav_manifesto: "Manifiesto",
     nav_scope: "Alcance #920",
     nav_downloads: "Descargas",
@@ -134,19 +134,22 @@ const TRANSLATIONS = {
     api_sub: "Servida con latencia mínima a través de GitHub Pages / CDN para sincronización de clientes desktop y bots.",
 
     attr_title: "Reconocimiento Formal y Ética: The Week in Chess (TWIC)",
-    attr_p1: "<strong>Arcana Chess Data Cloud</strong> es un proyecto independiente y complementario que no busca reemplazar a <em>The Week in Chess</em>, sino facilitar su indexación para clientes de escritorio modernos.",
-    attr_p2: "Todas las partidas son recopiladas originalmente por el periodista ajedrecístico <strong>Mark Crowther</strong>, quien ha mantenido TWIC de forma ininterrumpida desde 1994. Reconocemos profundamente su labor histórica para la cultura ajedrecística mundial.",
+    attr_p1: "<strong>Arcana Chess Data Cloud</strong> es un proyecto independiente. Cada colección conserva su procedencia y sus condiciones de uso.",
+    attr_p2: "La colección TWIC procede del trabajo del periodista de ajedrez <strong>Mark Crowther</strong>, quien ha mantenido TWIC de forma ininterrumpida desde 1994. Reconocemos profundamente su labor histórica para la cultura ajedrecística mundial.",
     attr_btn_visit: "Visitar theweekinchess.com",
     attr_btn_donate: "Apoyar / Donar a TWIC",
 
     footer_sub: "Infraestructura serverless de costo $0/mes para la comunidad global de ajedrez.",
-    footer_license: "Licencia de código abierto MIT",
+    footer_license: "Código bajo licencia MIT · Los datos tienen licencias independientes",
+    broadcast_description: "Archivo mensual independiente. Arcana selecciona partidas estándar con resultado, comprueba la línea principal, elimina comentarios y variantes y genera archivos PGN y SQLite.",
+    broadcast_month: "Mes de publicación",
+    broadcast_manifest: "Catálogo y sumas SHA-256",
     footer_for: "Diseñado para"
   },
 
   en: {
-    page_title: "Arcana Chess Data Cloud | Global TWIC Chess Data Platform",
-    page_meta: "Master global chess database from The Week in Chess (TWIC) pre-indexed in SQLite + Zstandard. Automated weekly sync at $0/month cost for Arcana Chess Studio.",
+    page_title: "Arcana Chess Data Cloud | Chess game catalogs",
+    page_meta: "Download monthly Lichess Broadcasts archives and explore the weekly TWIC collection in PGN and SQLite.",
     nav_manifesto: "Manifesto",
     nav_scope: "Scope #920",
     nav_downloads: "Downloads",
@@ -243,13 +246,16 @@ const TRANSLATIONS = {
     api_sub: "Served with minimal latency via GitHub Pages / CDN for desktop client and bot synchronizations.",
 
     attr_title: "Formal Attribution & Ethics: The Week in Chess (TWIC)",
-    attr_p1: "<strong>Arcana Chess Data Cloud</strong> is an independent, non-commercial community project designed to facilitate indexing for modern desktop chess clients.",
-    attr_p2: "All games are originally collected by chess journalist <strong>Mark Crowther</strong>, who has published TWIC without interruption since 1994. We deeply honor and thank him for his monumental contribution to global chess culture.",
+    attr_p1: "<strong>Arcana Chess Data Cloud</strong> is an independent project. Each collection retains its own provenance and terms of use.",
+    attr_p2: "The TWIC collection comes from chess journalist <strong>Mark Crowther</strong>, who has published TWIC without interruption since 1994. We deeply honor and thank him for his monumental contribution to global chess culture.",
     attr_btn_visit: "Visit theweekinchess.com",
     attr_btn_donate: "Support / Donate to TWIC",
 
     footer_sub: "Serverless $0/month infrastructure for the global chess community.",
-    footer_license: "MIT Open Source License",
+    footer_license: "Code under MIT · Data licensed separately",
+    broadcast_description: "Independent monthly archive. Arcana selects standard games with a result, checks the main line, removes commentary and variations, and creates PGN and SQLite files.",
+    broadcast_month: "Publication month",
+    broadcast_manifest: "Catalog and SHA-256 checksums",
     footer_for: "Engineered for"
   }
 };
@@ -562,3 +568,37 @@ document.addEventListener("DOMContentLoaded", () => {
   setupTerminal();
   setupGallery();
 });
+
+async function loadBroadcastCatalog() {
+  const response = await fetch("broadcasts.json", {cache: "no-cache"});
+  if (!response.ok) return;
+  const catalog = await response.json();
+  if (catalog.source !== "lichess_broadcasts" || catalog.license !== "CC-BY-SA-4.0") return;
+  const picker = document.getElementById("broadcast-month");
+  const months = Object.keys(catalog.months).sort().reverse();
+  if (!months.length) return;
+  function render() {
+    const selected = picker.value || months[0];
+    const date = new Intl.DateTimeFormat(currentLang, {month:"long", year:"numeric", timeZone:"UTC"});
+    picker.replaceChildren(...months.map(m => new Option(date.format(new Date(m + "-01T00:00:00Z")), m)));
+    picker.value = selected;
+    const batch = catalog.months[selected];
+    document.getElementById("broadcast-count").textContent =
+      formatNumber(batch.games) + (currentLang === "es" ? " partidas" : " games");
+    for (const [id, extension, title] of [["pgn",".pgn.zip","PGN ZIP"], ["db",".db.zst","SQLite ZST"]]) {
+      const filename = "arcana_lichess_broadcasts_" + selected + extension;
+      const asset = batch.files[filename];
+      const link = document.getElementById("broadcast-" + id);
+      if (!asset.download_url.startsWith("https://github.com/orlsm87/arcana-chess-data/releases/download/")) {
+        throw new Error("Invalid catalog link");
+      }
+      link.href = asset.download_url;
+      link.textContent = title + " · " + (asset.bytes / 1048576).toFixed(1) + " MiB";
+    }
+    document.getElementById("broadcasts").hidden = false;
+  }
+  render();
+  picker.addEventListener("change", render);
+  document.addEventListener("studio-language", render);
+}
+document.addEventListener("DOMContentLoaded", () => loadBroadcastCatalog().catch(console.error));
