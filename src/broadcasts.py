@@ -116,7 +116,9 @@ def sync(path, limit, publish=False):
         sums_path = Path(tmp) / 'sha256sums.txt'
         download(BASE + 'sha256sums.txt', sums_path)
         sums = index(sums_path.read_text())
-        months = pending(sums, catalog, dt.datetime.now(dt.timezone.utc))
+        now = dt.datetime.now(dt.timezone.utc)
+        months = pending(sums, catalog, now)
+        available = sorted(m for m in sums if m < now.strftime('%Y-%m'))
         print(len(months), 'months pending', flush=True)
         for month in months[:limit]:
             name = f'lichess_db_broadcast_{month}.pgn.zst'
@@ -132,7 +134,8 @@ def sync(path, limit, publish=False):
                            license=BROADCASTS.license, license_url=LICENSE, attribution=CREDIT)
             known = catalog.setdefault('months', {})
             known[month] = item
-            catalog.update(latest=max(known), total_games=sum(m['games'] for m in known.values()))
+            catalog.update(latest=max(known), available_months=available,
+                           total_games=sum(m['games'] for m in known.values()))
             draft = path.with_suffix('.tmp')
             draft.write_text(json.dumps(catalog, ensure_ascii=False, indent=2, sort_keys=True) + '\n')
             draft.replace(path)

@@ -21,7 +21,12 @@ jobs:
   monthly:
     runs-on: ubuntu-latest
     environment: github-pages
-    timeout-minutes: 90
+    timeout-minutes: 120
+    # Each sequential batch checks out the latest catalog and skips completed months.
+    strategy:
+      max-parallel: 1
+      matrix:
+        batch: ${{ fromJSON(github.event_name == 'schedule' && '[0]' || '[1,2,3,4,5,6,7,8,9]') }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -35,7 +40,7 @@ jobs:
       - name: Build verified archives, newest first
         env:
           GH_TOKEN: ${{ github.token }}
-          LIMIT: ${{ github.event_name == 'push' && '1' || '4' }}
+          LIMIT: ${{ matrix.batch == 0 && '4' || matrix.batch == 1 && '2' || '10' }}
         run: python -m src.broadcasts --publish --limit "$LIMIT"
       - name: Commit only the independent catalog
         id: update
