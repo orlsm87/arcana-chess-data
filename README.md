@@ -5,13 +5,17 @@ Una biblioteca de partidas para Arcana Chess Studio y otros programas de ajedrez
 | Colección | Cobertura | Descargas |
 |---|---|---|
 | [The Week in Chess](https://orlsm87.github.io/arcana-chess-data/#twic) | Archivo desde la edición 920 y actualización semanal | Histórico SQLite o PGN y última edición |
-| [Lichess Broadcasts](https://orlsm87.github.io/arcana-chess-data/#broadcasts) | Meses publicados en el catálogo | SQLite o PGN por mes |
+| [Lichess Broadcasts](https://orlsm87.github.io/arcana-chess-data/#broadcasts) | Histórico desde enero de 2020 en proceso de carga y actualización mensual | SQLite o PGN por mes |
 
 [Procedencia de Lichess Broadcasts, licencia y uso local](BROADCASTS.md)
 
 Cada colección se distribuye por separado. La licencia MIT del código no otorga derechos sobre las partidas de terceros.
 
 ---
+
+## El trabajo de Mark Crowther
+
+Desde 1994, Mark Crowther reúne partidas, resultados y crónicas de torneos en [The Week in Chess](https://theweekinchess.com/twic). Elegimos la edición #920 del 25 de junio de 2012 porque ahí comienza la serie de enlaces PGN semanales en el [archivo por edición](https://theweekinchess.com/twic-archive-2). Las ediciones #1 a #919 quedan fuera de Arcana. Mark ofrece su propia recopilación a quienes apoyan su trabajo. Puedes [consultar las instrucciones para donar](https://theweekinchess.com/twic) y [leer la historia del proyecto en sus palabras](https://theweekinchess.com/chessnews/general/25-years-of-the-week-in-chess).
 
 ## Catálogos y sincronización v2
 

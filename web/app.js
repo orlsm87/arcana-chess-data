@@ -10,7 +10,7 @@ const TRANSLATIONS = {
     "badge_nm": "NM • National Master",
     "badge_ped": "🎓 Mtro. en Pedagogía y Práctica Docente",
     "broadcast_credit": "Arcana selecciona partidas estándar con resultado, comprueba la línea principal y elimina comentarios y variantes. Los archivos PGN y SQLite adaptados conservan la licencia CC BY-SA 4.0 de Lichess Broadcasts.",
-    "broadcast_description": "Estudia las partidas retransmitidas por Lichess de un mes concreto. El mes indica cuándo se publicó el archivo y puede incluir torneos de otras fechas.",
+    "broadcast_description": "Lichess publica un archivo de retransmisiones por mes desde enero de 2020. Arcana revisa el índice a diario e incorpora cada mes cerrado y sus correcciones. La fecha del archivo puede diferir de la fecha del torneo.",
     "broadcast_manifest": "Catálogo y sumas SHA-256",
     "broadcast_month": "Mes de publicación",
     "card1_btn": "Descargar SQLite",
@@ -56,12 +56,20 @@ const TRANSLATIONS = {
     "promo_of": "de",
     "promo_prev": "Anterior",
     "promo_zoom": "Ampliar captura",
-    "support": "Visitar TWIC y apoyar a Mark ↗",
+    "support": "Apoyar a Mark y consultar su colección ↗",
     "term_presets_lbl": "Ejemplos",
     "term_sub": "Explora tres consultas de ejemplo sobre el esquema de TWIC. Los resultados son ilustrativos y se muestran sin consultar la base real.",
     "term_tag": "EJEMPLOS PARA DESARROLLADORES",
     "term_title": "Consultas en SQLite",
-    "twic_credit": "Mark Crowther recopila y publica The Week in Chess. Las ediciones #1 a #919 quedan fuera de esta colección. Consulta el archivo original, sus condiciones y las opciones para apoyar su trabajo.",
+    "twic_credit": "Desde 1994, Mark Crowther reúne cada semana partidas, resultados y crónicas de torneos de todo el mundo. Para quienes preparamos una partida, su trabajo nos permite ver qué jugó ayer un rival y cómo ha cambiado su repertorio con los años. Gracias, Mark, por mantener vivo este archivo.",
+    "by_mark": "Fundado y editado por Mark Crowther",
+    "why_issue": "¿Por qué empezamos en la edición #920?",
+    "issue_reason": "En el archivo de TWIC, la edición #920 del 25 de junio de 2012 marca el inicio de la serie de enlaces semanales en formato PGN que usamos para construir esta colección. Arcana organiza esas partidas e incluye el número de edición para que puedas volver a la fuente.",
+    "older": "Ediciones #1 a #919 · 1994–2012",
+    "older_detail": "Estas ediciones quedan fuera de Arcana. Si buscas las primeras partidas o la colección completa, Mark ofrece su propia base a quienes apoyan TWIC mediante una donación. En su sitio encontrarás las instrucciones y podrás leer la revista semanal.",
+    "archive": "Archivo oficial por edición ↗",
+    "history": "La historia de TWIC en palabras de Mark ↗",
+    "terms": "Mark indica que la revista es solo para uso personal y se reserva todos los derechos. Arcana es un proyecto independiente. La autorización para redistribuir la colección de TWIC sigue pendiente.",
     "twic_intro": "Para seguir la actualidad de los torneos semana a semana. La colección empieza con la edición #920 de TWIC, publicada en junio de 2012. Puedes descargar el histórico o solo la última edición.",
     "unavailable": "No pudimos cargar el catálogo. Vuelve a intentarlo más tarde.",
     "weekly": "Archivo semanal"
@@ -77,7 +85,7 @@ const TRANSLATIONS = {
     "badge_nm": "NM • National Master",
     "badge_ped": "🎓 M.Ed. in Pedagogy & Teaching Practice",
     "broadcast_credit": "Arcana selects standard games with results, checks the main line and removes comments and variations. The adapted PGN and SQLite files retain the Lichess Broadcasts CC BY-SA 4.0 license.",
-    "broadcast_description": "Study games from Lichess broadcasts one month at a time. The publication month may include tournaments played on other dates.",
+    "broadcast_description": "Lichess publishes monthly broadcast archives dating back to January 2020. Arcana checks the index daily and imports each completed month and any corrections. Tournament dates may differ from the archive month.",
     "broadcast_manifest": "Catalog and SHA-256 checksums",
     "broadcast_month": "Publication month",
     "card1_btn": "Download SQLite",
@@ -123,12 +131,20 @@ const TRANSLATIONS = {
     "promo_of": "of",
     "promo_prev": "Previous",
     "promo_zoom": "Enlarge screenshot",
-    "support": "Visit TWIC and support Mark ↗",
+    "support": "Support Mark and explore his collection ↗",
     "term_presets_lbl": "Examples",
     "term_sub": "Explore three sample queries using the TWIC schema. The results are illustrative and do not query the live database.",
     "term_tag": "DEVELOPER EXAMPLES",
     "term_title": "SQLite queries",
-    "twic_credit": "Mark Crowther compiles and publishes The Week in Chess. Issues #1 through #919 are outside this collection. Visit the original archive for its terms and ways to support his work.",
+    "twic_credit": "Since 1994, Mark Crowther has brought together games, results and reports from tournaments around the world every week. His work lets us see what an opponent played yesterday and how their repertoire has evolved over the years. Thank you, Mark, for keeping this archive alive.",
+    "by_mark": "Founded and edited by Mark Crowther",
+    "why_issue": "Why start with issue #920?",
+    "issue_reason": "In the TWIC archive, issue #920 of June 25, 2012 marks the start of the weekly PGN links we use to build this collection. Arcana indexes the games and keeps the issue number so you can trace each game to its source.",
+    "older": "Issues #1–919 · 1994–2012",
+    "older_detail": "Arcana excludes these issues. If you are looking for the earliest games or the complete collection, Mark offers his own database to readers who support TWIC with a donation. Visit his site for details and the weekly magazine.",
+    "archive": "Official issue archive ↗",
+    "history": "The story of TWIC in Mark’s own words ↗",
+    "terms": "Mark states that the magazine is for personal use only and reserves all rights. Arcana is an independent project. Permission to redistribute the TWIC collection is still pending.",
     "twic_intro": "Follow tournament play week by week. This collection starts with TWIC issue #920 from June 2012. Download the archive or just the latest issue.",
     "unavailable": "We couldn’t load the catalog. Please try again later.",
     "weekly": "Weekly archive"
@@ -402,8 +418,14 @@ async function loadBroadcastCatalog() {
     }
     document.querySelector(".broadcast-controls").hidden = false;
     const periods = currentLang === "es" ? ["mes disponible", "meses disponibles"] : ["month available", "months available"];
+    const available = catalog.available_months;
+    const coverage = available?.length ? available.filter(m => Object.hasOwn(catalog.months, m)).length : 0;
+    const progress = available?.length
+      ? (currentLang === "es" ? coverage + " de " + available.length + " meses publicados"
+                             : coverage + " of " + available.length + " months published")
+      : months.length + " " + periods[months.length === 1 ? 0 : 1];
     document.getElementById("broadcast-total").textContent = formatNumber(catalog.total_games) +
-      (currentLang === "es" ? " partidas · " : " games · ") + months.length + " " + periods[months.length === 1 ? 0 : 1];
+      (currentLang === "es" ? " partidas · " : " games · ") + progress;
   }
   render();
   picker.addEventListener("change", render);

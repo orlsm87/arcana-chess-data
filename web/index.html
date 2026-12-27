@@ -8,7 +8,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <link rel="stylesheet" href="styles.css?v=library-3">
+  <link rel="stylesheet" href="styles.css?v=library-4">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -92,7 +92,25 @@
     <article id="twic" class="collection">
       <span class="section-tag" data-i18n="weekly">Archivo semanal</span>
       <h2>The Week in Chess</h2>
-      <p id="scope" data-i18n="twic_intro">Para seguir la actualidad de los torneos semana a semana. La colección empieza con la edición #920 de TWIC, publicada en junio de 2012. Puedes descargar el histórico o solo la última edición.</p>
+      <div id="attribution" class="mark-note">
+        <h3 data-i18n="by_mark">Fundado y editado por Mark Crowther</h3>
+        <p data-i18n="twic_credit">Desde 1994, Mark Crowther reúne cada semana partidas, resultados y crónicas de torneos de todo el mundo. Para quienes preparamos una partida, su trabajo nos permite ver qué jugó ayer un rival y cómo ha cambiado su repertorio con los años. Gracias, Mark, por mantener vivo este archivo.</p>
+        <a href="https://theweekinchess.com/twic" data-i18n="support">Apoyar a Mark y consultar su colección ↗</a>
+        <a href="https://theweekinchess.com/chessnews/general/25-years-of-the-week-in-chess" data-i18n="history">La historia de TWIC en palabras de Mark ↗</a>
+      </div>
+      <div id="scope" class="issue-history">
+        <div>
+          <h3 data-i18n="why_issue">¿Por qué empezamos en la edición #920?</h3>
+          <p data-i18n="issue_reason">En el archivo de TWIC, la edición #920 del 25 de junio de 2012 marca el inicio de la serie de enlaces semanales en formato PGN que usamos para construir esta colección. Arcana organiza esas partidas e incluye el número de edición para que puedas volver a la fuente.</p>
+          <a href="https://theweekinchess.com/twic-archive-2" data-i18n="archive">Archivo oficial por edición ↗</a>
+        </div>
+        <div>
+          <h3 data-i18n="older">Ediciones #1 a #919 · 1994–2012</h3>
+          <p data-i18n="older_detail">Estas ediciones quedan fuera de Arcana. Si buscas las primeras partidas o la colección completa, Mark ofrece su propia base a quienes apoyan TWIC mediante una donación. En su sitio encontrarás las instrucciones y podrás leer la revista semanal.</p>
+        </div>
+      </div>
+      <p data-i18n="terms">Mark indica que la revista es solo para uso personal y se reserva todos los derechos. Arcana es un proyecto independiente. La autorización para redistribuir la colección de TWIC sigue pendiente.</p>
+      <p data-i18n="twic_intro">Para seguir la actualidad de los torneos semana a semana. La colección empieza con la edición #920 de TWIC, publicada en junio de 2012. Puedes descargar el histórico o solo la última edición.</p>
       <div class="tally" id="twic-tally"></div>
       <p id="twic-error" data-i18n="unavailable" hidden>No pudimos cargar el catálogo. Vuelve a intentarlo más tarde.</p>
       <div class="downloads-grid" id="twic-files" hidden>
@@ -153,16 +171,11 @@
           </div>
         </div>
       </div>
-      <div class="source-note" id="attribution">
-        <p data-i18n="twic_credit">Mark Crowther recopila y publica The Week in Chess. Las ediciones #1 a #919 quedan fuera de esta colección. Consulta el archivo original, sus condiciones y las opciones para apoyar su trabajo.</p>
-        <a href="https://theweekinchess.com/twic" data-i18n="support">Visitar TWIC y apoyar a Mark ↗</a>
-        <a href="manifest.json">manifest.json</a>
-      </div>
     </article>
     <article class="collection" id="broadcasts">
       <span class="section-tag" data-i18n="monthly">Archivos mensuales</span>
       <h2>Lichess Broadcasts</h2>
-      <p data-i18n="broadcast_description">Estudia las partidas retransmitidas por Lichess de un mes concreto. El mes indica cuándo se publicó el archivo y puede incluir torneos de otras fechas.</p>
+      <p data-i18n="broadcast_description">Lichess publica un archivo de retransmisiones por mes desde enero de 2020. Arcana revisa el índice a diario e incorpora cada mes cerrado y sus correcciones. La fecha del archivo puede diferir de la fecha del torneo.</p>
       <div id="broadcast-total" class="tally"></div>
       <p id="broadcast-error" data-i18n="unavailable" hidden>No pudimos cargar el catálogo. Vuelve a intentarlo más tarde.</p>
         <div class="broadcast-controls" hidden>
@@ -293,6 +306,6 @@
           </div>
   </dialog>
 
-  <script src="app.js?v=library-3"></script>
+  <script src="app.js?v=library-4"></script>
 </body>
 </html>
