@@ -1,0 +1,41 @@
+{
+  "attribution": "Lichess Broadcasts · https://database.lichess.org/#broadcasts\nCC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/\nArcana Chess Data seleccionó partidas estándar con resultado, validó la línea principal, eliminó variantes y comentarios, normalizó PGN y creó índices SQLite.\n",
+  "latest": "2026-11",
+  "license": "CC-BY-SA-4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "months": {
+    "2026-11": {
+      "attribution": "Lichess Broadcasts · https://database.lichess.org/#broadcasts\nCC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/\nArcana Chess Data seleccionó partidas estándar con resultado, validó la línea principal, eliminó variantes y comentarios, normalizó PGN y creó índices SQLite.\n",
+      "files": {
+        "arcana_lichess_broadcasts_2026-11.db.zst": {
+          "bytes": 10512362,
+          "download_url": "https://github.com/orlsm87/arcana-chess-data/releases/download/broadcasts-2026-11-b6803dbb6893/arcana_lichess_broadcasts_2026-11.db.zst",
+          "sha256": "e74778e098763e4d4d702e87e45289116fd728673d8589fc1069ac8af7996ade"
+        },
+        "arcana_lichess_broadcasts_2026-11.pgn.zip": {
+          "bytes": 9511830,
+          "download_url": "https://github.com/orlsm87/arcana-chess-data/releases/download/broadcasts-2026-11-b6803dbb6893/arcana_lichess_broadcasts_2026-11.pgn.zip",
+          "sha256": "7f332706472124c43defa0703d3b34dfde23514fc5d9a7a3225fbd37a555d654"
+        }
+      },
+      "games": 31758,
+      "license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "month": "2026-11",
+      "origin": "https://database.lichess.org/broadcast/lichess_db_broadcast_2026-11.pgn.zst",
+      "source": "lichess_broadcasts",
+      "source_sha256": "b6803dbb689344ada45fd0562a4f921a0b344596918774a1dddc09503977812d",
+      "stats": {
+        "included": 31758,
+        "incomplete": 971,
+        "invalid": 286,
+        "raw": 36537,
+        "variant": 3522
+      }
+    }
+  },
+  "origin": "https://database.lichess.org/#broadcasts",
+  "source": "lichess_broadcasts",
+  "total_games": 31758,
+  "version": "1.0"
+}
