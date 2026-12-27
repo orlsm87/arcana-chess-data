@@ -8,7 +8,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <link rel="stylesheet" href="styles.css?v=1676.1">
+  <link rel="stylesheet" href="styles.css?v=1676.2">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -198,51 +198,30 @@
   </section>
 
   <!-- Promotion Banner: Arcana Chess Studio -->
-  <section class="container studio-promo-section">
+  <section class="container studio-promo-section" id="studio" aria-labelledby="studio-title">
     <div class="studio-promo-card">
-      <div class="promo-badge" data-i18n="promo_badge">ESTACIÓN DE TRABAJO RECOMENDADA</div>
-      <div class="promo-body">
-        <div class="promo-content-col">
-          <div class="promo-text">
-            <h2 data-i18n="promo_title">Diseñado para alimentar a <span>Arcana Chess Studio</span></h2>
-            <p data-i18n="promo_desc">
-              Navega por millones de partidas a velocidad nativa en macOS (con futuras versiones planificadas para Windows, Android e iOS). Integra un <strong>motor de análisis de última generación con fuerza sobrehumana (+3500 Elo)</strong> totalmente calibrable: regula su nivel de juego con precisión desde principiante hasta gran maestro, y personaliza su estilo según tus necesidades de entrenamiento —desde un modo táctico y ferozmente agresivo hasta una precisión posicional implacable—. Incluye árbol de aperturas dinámico y sincronización delta automática con esta nube.
-            </p>
-          </div>
-          <div class="promo-action">
-            <div class="btn btn-arcana btn-preview">
-              <span data-i18n="promo_btn">Arcana Chess Studio</span>
-            </div>
-            <div class="promo-sublabel">
-              <span class="promo-dot"></span>
-              <span data-i18n="promo_status">Próximamente para macOS</span>
-            </div>
-            <div class="promo-platforms">
-              <span class="platform-badge target" title="Lanzamiento inicial"> macOS</span>
-              <span class="platform-badge roadmap" title="En desarrollo futuro">🪟 Windows</span>
-              <span class="platform-badge roadmap" title="En desarrollo futuro">🤖 Android</span>
-              <span class="platform-badge roadmap" title="En desarrollo futuro">📱 iOS</span>
-            </div>
-          </div>
+      <div class="studio-copy">
+        <span class="section-tag" data-i18n="promo_badge">VISTA PREVIA</span>
+        <h2 id="studio-title" data-i18n="promo_title">Diseñado para <span>Arcana Chess Studio</span></h2>
+        <p data-i18n="promo_desc">Busca partidas de maestros, explora aperturas y analiza cada jugada con Stockfish. Elige un dispositivo para ver la app en acción.</p>
+        <div class="studio-devices">
+          <button data-device="mac" data-count="7" aria-pressed="true">Mac</button>
+          <button data-device="ipad" data-count="9">iPad</button>
+          <button data-device="duo" data-count="4" data-first="2">iPhone Duo</button>
+          <button data-device="iphone" data-count="9">iPhone</button>
+          <button data-device="watch" data-count="3">Apple Watch</button>
         </div>
-
-        <!-- Interactive Screenshot Preview Thumbnail -->
-        <div class="promo-preview-col">
-          <div class="screenshot-thumbnail-box" id="studio-screenshot-trigger" role="button" tabindex="0" title="Ver captura completa">
-            <div class="mac-window-bar">
-              <span class="mac-dot red"></span>
-              <span class="mac-dot yellow"></span>
-              <span class="mac-dot green"></span>
-              <span class="mac-title">Arcana Chess Studio v1.1 // macOS</span>
-            </div>
-            <div class="thumbnail-wrapper">
-              <img src="img/screenmac.jpg" alt="Arcana Chess Studio macOS - Vista previa" class="studio-thumb-img" loading="lazy">
-              <div class="thumb-overlay">
-                <span class="zoom-badge" data-i18n="promo_zoom_badge">🔍 Pasar el cursor para ampliar • Clic para pantalla completa</span>
-              </div>
-            </div>
+      </div>
+      <div class="studio-view">
+        <button class="studio-open" aria-haspopup="dialog">
+          <img loading="lazy" alt="">
+          <span aria-hidden="true">⤢</span>
+        </button>
+        <div class="gallery-controls">
+            <button type="button" data-step="-1">←</button>
+            <span aria-live="polite" aria-atomic="true"></span>
+            <button type="button" data-step="1">→</button>
           </div>
-        </div>
       </div>
     </div>
   </section>
@@ -412,16 +391,16 @@
     </div>
   </footer>
 
-  <!-- Lightbox Modal for Fullscreen View -->
-  <div id="image-lightbox" class="lightbox-modal" aria-hidden="true">
-    <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
-    <div class="lightbox-content">
-      <button class="lightbox-close" id="lightbox-close" aria-label="Cerrar">&times;</button>
-      <img id="lightbox-img" src="img/screenmac.png" alt="Arcana Chess Studio macOS Fullscreen">
-      <div class="lightbox-caption">Arcana Chess Studio v1.1 • macOS Native Workstation</div>
-    </div>
-  </div>
+  <dialog id="studio-dialog" aria-label="Arcana Chess Studio">
+    <button class="studio-close" autofocus>×</button>
+    <img alt="">
+    <div class="gallery-controls">
+            <button type="button" data-step="-1">←</button>
+            <span aria-live="polite" aria-atomic="true"></span>
+            <button type="button" data-step="1">→</button>
+          </div>
+  </dialog>
 
-  <script src="app.js?v=1676.1"></script>
+  <script src="app.js?v=1676.2"></script>
 </body>
 </html>

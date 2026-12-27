@@ -94,12 +94,14 @@ const TRANSLATIONS = {
     scope_era2_p3: "Así contribuyes a que Mark pueda seguir publicando TWIC cada semana.",
     scope_era2_btn: "♟ Obtener la colección histórica oficial de TWIC",
 
-    promo_badge: "ESTACIÓN DE TRABAJO RECOMENDADA",
-    promo_title: "Diseñado para alimentar a <span>Arcana Chess Studio</span>",
-    promo_desc: "Navega por millones de partidas a velocidad nativa en macOS (con futuras versiones planificadas para Windows, Android e iOS). Integra un <strong>motor de análisis de última generación con fuerza sobrehumana (+3500 Elo)</strong> totalmente calibrable: regula su nivel de juego con precisión desde principiante hasta gran maestro, y personaliza su estilo según tus necesidades de entrenamiento —desde un modo táctico y ferozmente agresivo hasta una precisión posicional implacable—. Incluye árbol de aperturas dinámico y sincronización delta automática con esta nube.",
-    promo_btn: "Arcana Chess Studio",
-    promo_status: "Próximamente para macOS",
-    promo_zoom_badge: "🔍 Pasar el cursor para ampliar • Clic para pantalla completa",
+    promo_badge: "VISTA PREVIA",
+    promo_title: "Diseñado para <span>Arcana Chess Studio</span>",
+    promo_desc: "Busca partidas de maestros, explora aperturas y analiza cada jugada con Stockfish. Elige un dispositivo para ver la app en acción.",
+    promo_zoom: "Ampliar captura",
+    promo_prev: "Anterior",
+    promo_next: "Siguiente",
+    promo_close: "Cerrar",
+    promo_of: "de",
 
     dl_tag: "DISTRIBUCIÓN COMUNITARIA",
     dl_title: "Descargas Directas sin Registro",
@@ -201,12 +203,14 @@ const TRANSLATIONS = {
     scope_era2_p3: "Your support helps Mark continue publishing TWIC every week.",
     scope_era2_btn: "♟ Get the official TWIC historical collection",
 
-    promo_badge: "RECOMMENDED WORKSTATION",
-    promo_title: "Engineered to Power <span>Arcana Chess Studio</span>",
-    promo_desc: "Navigate millions of master games at native macOS speed (with Windows, Android, and iOS cross-platform releases planned). Featuring a <strong>next-generation analysis engine of superhuman strength (+3500 Elo)</strong> with fully customizable calibration: fine-tune its playing strength from beginner to grandmaster, and adjust its personality to your training needs —from fiercely aggressive and tactical to relentless positional mastery—. Includes real-time opening tree analysis and seamless cloud delta synchronization.",
-    promo_btn: "Arcana Chess Studio",
-    promo_status: "Coming Soon for macOS",
-    promo_zoom_badge: "🔍 Hover to enlarge • Click for fullscreen",
+    promo_badge: "PREVIEW",
+    promo_title: "Built to power <span>Arcana Chess Studio</span>",
+    promo_desc: "Find master games, explore openings and analyze every move with Stockfish. Choose a device to see the app in action.",
+    promo_zoom: "Enlarge screenshot",
+    promo_prev: "Previous",
+    promo_next: "Next",
+    promo_close: "Close",
+    promo_of: "of",
 
     dl_tag: "COMMUNITY DISTRIBUTION",
     dl_title: "Direct Downloads Without Registration",
@@ -311,6 +315,8 @@ function setLanguage(lang) {
       el.innerHTML = dict[key];
     }
   });
+
+  document.dispatchEvent(new Event("studio-language"));
 
   // Update Language Switcher Buttons
   const btnEs = document.getElementById("btn-lang-es");
@@ -489,42 +495,64 @@ function setupLanguageSwitcher() {
   }
 }
 
-function setupLightbox() {
-  const trigger = document.getElementById("studio-screenshot-trigger");
-  const modal = document.getElementById("image-lightbox");
-  const closeBtn = document.getElementById("lightbox-close");
-  const backdrop = document.getElementById("lightbox-backdrop");
+function setupGallery() {
+  const studio = document.getElementById("studio");
+  const dialog = document.getElementById("studio-dialog");
+  const open = studio.querySelector(".studio-open");
+  const close = dialog.querySelector(".studio-close");
+  const devices = studio.querySelectorAll("[data-device]");
+  let device = devices[0];
+  let index = 0;
 
-  if (!trigger || !modal) return;
-
-  function openModal() {
-    modal.classList.add("active");
-    modal.setAttribute("aria-hidden", "false");
-    document.body.style.overflow = "hidden";
+  function render() {
+    const t = TRANSLATIONS[currentLang];
+    const count = Number(device.dataset.count);
+    const number = (index + Number(device.dataset.first || 1) - 1) % count + 1;
+    const src = `img/studio/${currentLang}/${device.dataset.device}-${String(number).padStart(2, "0")}.webp`;
+    const label = `${device.textContent} · ${index + 1} ${t.promo_of} ${count}`;
+    open.setAttribute("aria-label", t.promo_zoom + " — " + label);
+    close.setAttribute("aria-label", t.promo_close);
+    for (const view of [studio, dialog]) {
+      const image = view.querySelector("img");
+      image.alt = "Arcana Chess Studio — " + label;
+      image.src = src;
+      view.querySelector(".gallery-controls span").textContent = label;
+      view.querySelector('[data-step="-1"]').setAttribute("aria-label", t.promo_prev);
+      view.querySelector('[data-step="1"]').setAttribute("aria-label", t.promo_next);
+    }
   }
 
-  function closeModal() {
-    modal.classList.remove("active");
-    modal.setAttribute("aria-hidden", "true");
-    document.body.style.overflow = "";
+  function step(delta) {
+    const count = Number(device.dataset.count);
+    index = (index + delta + count) % count;
+    render();
   }
 
-  trigger.addEventListener("click", openModal);
-  trigger.addEventListener("keydown", (e) => {
-    if (e.key === "Enter" || e.key === " ") {
-      e.preventDefault();
-      openModal();
-    }
-  });
+  devices.forEach(button => button.addEventListener("click", () => {
+    device = button;
+    index = 0;
+    devices.forEach(item => item.setAttribute("aria-pressed", item === device));
+    render();
+  }));
 
-  if (closeBtn) closeBtn.addEventListener("click", closeModal);
-  if (backdrop) backdrop.addEventListener("click", closeModal);
-
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && modal.classList.contains("active")) {
-      closeModal();
-    }
+  for (const view of [studio, dialog]) {
+    view.querySelectorAll("[data-step]").forEach(button => {
+      button.addEventListener("click", () => step(Number(button.dataset.step)));
+    });
+    view.addEventListener("keydown", e => {
+      if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+        e.preventDefault();
+        step(e.key === "ArrowLeft" ? -1 : 1);
+      }
+    });
+  }
+  open.addEventListener("click", () => dialog.showModal());
+  close.addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", e => {
+    if (e.target === dialog) dialog.close();
   });
+  document.addEventListener("studio-language", render);
+  render();
 }
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -532,5 +560,5 @@ document.addEventListener("DOMContentLoaded", () => {
   setupLanguageSwitcher();
   loadManifest();
   setupTerminal();
-  setupLightbox();
+  setupGallery();
 });
