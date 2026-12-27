@@ -1,0 +1,59 @@
+name: Lichess Broadcasts single SQLite download
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: ['Lichess Broadcasts monthly catalog']
+    branches: [main]
+    types: [completed]
+  push:
+    branches: [main]
+    paths: ['.github/workflows/broadcast_master.yml', 'src/broadcast_master.py', 'web/broadcasts.json']
+  schedule:
+    # Publish intermediate snapshots while the initial historical import is running.
+    - cron: '12 */2 * * *'
+
+concurrency:
+  group: broadcast-master
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  master:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    environment: github-pages
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - run: python -m unittest discover -s tests
+      - name: Build and verify master when monthly catalog changes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -m src.broadcast_master --publish
+      - id: commit
+        run: |
+          git add web/broadcast-master.json
+          if ! git diff --cached --quiet; then
+            git config user.name "ArcanaDataBot"
+            git config user.email "bot@arcanachess.com"
+            git commit -m "Publica base SQLite de Lichess Broadcasts"
+            git pull --rebase origin main
+            git push origin main
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.commit.outputs.changed == 'true'
+        with:
+          path: web
+      - uses: actions/deploy-pages@v4
+        if: steps.commit.outputs.changed == 'true'

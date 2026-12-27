@@ -131,3 +131,46 @@ class TestBroadcasts(unittest.TestCase):
         with library(self.root,[BROADCASTS]) as conn:
             self.assertEqual(conn.execute('SELECT batch,count(*) FROM all_games GROUP BY batch ORDER BY batch').fetchall(),
                              [(202512,2),(202601,2)])
+
+    def test_master_and_incremental_updates(self):
+        from src import assemble_broadcasts as a, broadcast_master as master
+        from shutil import copyfile
+        months = ['2025-12', '2026-01']
+        items = {}
+        for month in months:
+            item = b.build(month, self.archive, self.sha, self.root)
+            for name, info in item['files'].items():
+                info['download_url'] = 'https://github.com/orlsm87/arcana-chess-data/releases/download/test/' + name
+            items[month] = item
+        catalog = dict(source=b.BROADCASTS.key, license=b.BROADCASTS.license, months=items, total_games=4)
+        manifest = self.root/'master.json'
+        with patch.object(a, 'download', side_effect=lambda url, dest: copyfile(self.root/Path(url).name, dest)) as get:
+            master.publish_master(catalog, manifest)
+            master.publish_master(catalog, manifest)
+            self.assertEqual(get.call_count, 2)
+            self.assertEqual(json.loads(manifest.read_text())['games'], 4)
+            dest = a.assemble(catalog, months[:1], self.root)
+            get.reset_mock()
+            before = dest.read_bytes()
+            name = 'arcana_lichess_broadcasts_2026-01.db.zst'
+            asset = items[months[1]]['files'][name]
+            with patch.dict(asset, sha256='bad'):
+                with self.assertRaises(ValueError):
+                    a.assemble(catalog, months, self.root, update=True)
+            self.assertEqual(before, dest.read_bytes())
+            get.reset_mock()
+            a.assemble(catalog, months, self.root, update=True)
+            a.assemble(catalog, months, self.root, update=True)
+            self.assertEqual(get.call_count, 1)
+            self.assertTrue(get.call_args.args[0].endswith(name))
+            with sqlite3.connect(dest) as db:
+                self.assertEqual(db.execute('SELECT count(*) FROM games').fetchone()[0], 4)
+                db.execute("UPDATE metadata SET value=? WHERE key='2025-12'", (json.dumps({'source_sha256':'old'}),))
+            db.close()
+            a.assemble(catalog, months, self.root, update=True)
+            self.assertEqual(get.call_count, 2)
+            self.assertTrue(get.call_args.args[0].endswith('2025-12.db.zst'))
+            with sqlite3.connect(dest) as db:
+                self.assertEqual(db.execute('SELECT count(*) FROM games').fetchone()[0], 4)
+                self.assertEqual(db.execute("SELECT value FROM metadata WHERE key='latest_issue'").fetchone()[0], '202601')
+            db.close()
