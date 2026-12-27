@@ -30,7 +30,13 @@ El último comando prepara un paquete local en `dist/lichess` sin publicar nada.
 python3 -m src.assemble_broadcasts 2026-11 --directory data
 ```
 
-Acepta varios meses separados por espacios. Comprueba cada SHA-256 y la procedencia antes de importar. Produce `arcana_lichess_broadcasts_master.db` sin sobrescribir una biblioteca existente. Para una versión nueva selecciona otro directorio. Los lotes conservan su mes y se consultan con [la biblioteca por proveedor](README.md).
+Para reunir todos los meses publicados hasta el momento en una sola base SQLite, actualiza primero el catálogo con `git pull --ff-only` y ejecuta lo siguiente en la raíz del proyecto.
+
+```sh
+python3 -m src.assemble_broadcasts --all --directory data
+```
+
+Mientras se completa el histórico, `--all` incluye únicamente los meses ya publicados por Arcana. También puedes seleccionar varios meses separados por espacios. Comprueba cada SHA-256 y la procedencia antes de importar. Produce `arcana_lichess_broadcasts_master.db` sin sobrescribir una biblioteca existente. Para una versión nueva selecciona otro directorio. Los lotes conservan su mes y se consultan con [la biblioteca por proveedor](README.md).
 
 ## Ruta diaria en evaluación
 

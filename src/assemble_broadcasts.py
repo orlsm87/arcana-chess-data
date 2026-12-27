@@ -66,9 +66,18 @@ def assemble(catalog, months, directory):
     return dest
 
 
-if __name__ == '__main__':
-    parser = argparse.ArgumentParser()
-    parser.add_argument('months', nargs='+')
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('months', nargs='*')
+    parser.add_argument('--all', action='store_true', help='Include all published months in the local catalog')
     parser.add_argument('--directory', type=Path, default=Path('data'))
-    args = parser.parse_args()
-    print(assemble(json.loads(Path('web/broadcasts.json').read_text()), args.months, args.directory))
+    args = parser.parse_args(argv)
+    if args.all == bool(args.months):
+        parser.error('Specify individual months or --all')
+    catalog = json.loads(Path('web/broadcasts.json').read_text())
+    months = sorted(catalog['months']) if args.all else args.months
+    return assemble(catalog, months, args.directory)
+
+
+if __name__ == '__main__':
+    print(main())

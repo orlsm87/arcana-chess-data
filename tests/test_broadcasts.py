@@ -101,7 +101,9 @@ class TestBroadcasts(unittest.TestCase):
             items[month] = item
         catalog = dict(source=BROADCASTS.key, license=BROADCASTS.license, months=items)
         with patch.object(a, 'download', lambda url, dest: copyfile(self.root/Path(url).name, dest)):
-            a.assemble(catalog, months, self.root)
+            catalog['available_months'] = ['2025-11', *months]
+            with patch.object(Path, 'read_text', return_value=json.dumps(catalog)):
+                a.main(['--all', '--directory', str(self.root)])
             with self.assertRaises(FileExistsError):
                 a.assemble(catalog, months, self.root)
         with library(self.root,[BROADCASTS]) as conn:
