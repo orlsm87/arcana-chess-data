@@ -6,6 +6,26 @@ Diseñado para alimentar a la estación de trabajo de ajedrez nativa para macOS 
 
 ---
 
+## Catálogos y sincronización v2
+
+Cada proveedor tiene su propio archivo SQLite, origen, licencia y secuencia de lotes. Los identificadores de partida son locales a su fuente. Los registros de Lichess son configuraciones para futuras importaciones. El trabajo programado solo actualiza TWIC. Su permiso de redistribución sigue pendiente.
+
+Para consultar dos bases ya instaladas o generar una copia local opcional, desde la raíz del repositorio se puede ejecutar este código en Python.
+
+```python
+from src.database.catalog import TWIC, BROADCASTS, library, snapshot
+
+with library("data", [TWIC, BROADCASTS]) as db:
+    print(db.execute("SELECT source, count(*) FROM all_games GROUP BY source").fetchall())
+    print(db.execute("SELECT * FROM all_games WHERE source=? LIMIT 5", (TWIC.key,)).fetchall())
+
+snapshot("data", [TWIC, BROADCASTS], "data/combined.db")
+```
+
+La vista unificada solo lee las bases. La copia física conserva las fuentes en la tabla `sources` y permite filtrar `games.source`. Requiere espacio adicional, refleja el momento de la exportación y no sustituye al maestro de la app. Se conservan las coincidencias entre proveedores para mantener la procedencia. El proceso semanal no publica esta copia.
+
+La primera actualización semanal v2 usa la edición 1662 como punto de partida. Reconstruye los paquetes posteriores desde las filas ya guardadas y descarga del proveedor solo las ediciones faltantes. Cada ZIP lleva el PGN depurado y las mismas filas en `games.json`. El manifiesto conserva `weekly_delta` por compatibilidad e incorpora la lista ordenada `deltas` con conteos y SHA-256. La aplicación v2 vuelve a comprobar los lotes sin recibo previo. Los archivos de ediciones antiguas referenciados en la lista deben conservarse.
+
 ## 🏛️ Arquitectura del Pipeline ($0/mes)
 
 El ecosistema aprovecha al 100% las capas gratuitas de GitHub (Actions, Releases y Pages):
@@ -13,7 +33,7 @@ El ecosistema aprovecha al 100% las capas gratuitas de GitHub (Actions, Releases
 ```
                        [ theweekinchess.com/zips/twic{N}g.zip ]
                                           │
-                                          ▼ (Cron: Lunes 22:00 UTC - 1 petición respetuosa)
+                                          ▼ (Cron: Lunes 22:00 UTC - consulta del índice y descarga de ediciones pendientes)
                        [ GitHub Actions: twic_weekly_sync.yml ]
                                           │
                  ┌────────────────────────┴────────────────────────┐

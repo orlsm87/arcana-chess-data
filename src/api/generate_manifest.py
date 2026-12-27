@@ -89,6 +89,7 @@ def build_manifest_payload(
         "weekly_delta": {
             "issue": latest_issue,
             "games_count": delta_games_count,
+            "sha256": calculate_sha256(delta_zip_file) if delta_zip_file else "",
             "download_url": f"{base_release_url}/{delta_filename}"
         }
     }

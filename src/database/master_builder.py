@@ -5,6 +5,9 @@ and compression with Zstandard and Zip.
 """
 
 import datetime
+import json
+from contextlib import closing
+from src.database.catalog import TWIC
 import os
 import shutil
 import sqlite3
@@ -72,6 +75,9 @@ class MasterDatabase:
 
         try:
             cur = conn.cursor()
+            cur.execute("BEGIN IMMEDIATE")
+            if cur.execute("SELECT 1 FROM processed_issues WHERE issue=?", (issue,)).fetchone():
+                return 0
             for game in games:
                 batch.append((
                     issue,
@@ -98,24 +104,14 @@ class MasterDatabase:
                 total_inserted += len(batch)
                 batch.clear()
 
-            # Record issue in tracking table
-            now_iso = datetime.datetime.now(datetime.timezone.utc).isoformat()
-            cur.execute(
-                "INSERT OR REPLACE INTO processed_issues (issue, processed_at, games_count) VALUES (?, ?, ?)",
-                (issue, now_iso, total_inserted)
-            )
-
-            # Update master metadata efficiently
-            try:
-                cur.execute("SELECT SUM(games_count) FROM processed_issues")
-                sum_row = cur.fetchone()
-                total_db_games = sum_row[0] if sum_row and sum_row[0] else total_inserted
-                cur.execute("INSERT OR REPLACE INTO metadata (key, value) VALUES ('total_games', ?)", (str(total_db_games),))
-                cur.execute("INSERT OR REPLACE INTO metadata (key, value) VALUES ('latest_issue', ?)", (str(issue),))
-                cur.execute("INSERT OR REPLACE INTO metadata (key, value) VALUES ('updated_at', ?)", (now_iso,))
-            except Exception:
-                pass
-
+            if not total_inserted:
+                raise ValueError(f"Empty batch {issue}")
+            now = datetime.datetime.now(datetime.timezone.utc).isoformat()
+            cur.execute("INSERT INTO processed_issues (issue, processed_at, games_count) VALUES (?,?,?)",
+                        (issue, now, total_inserted))
+            count, latest = cur.execute("SELECT SUM(games_count), MAX(issue) FROM processed_issues").fetchone()
+            cur.executemany("INSERT OR REPLACE INTO metadata(key,value) VALUES (?,?)",
+                            [("total_games", str(count)), ("latest_issue", str(latest)), ("updated_at", now)])
             conn.commit()
         finally:
             conn.close()
@@ -206,17 +202,32 @@ class MasterDatabase:
             zf.write(src, arcname=src.name)
         return str(fallback_zip)
 
-    def create_weekly_delta_package(self, issue: int, cleaned_pgn_path: str, output_dir: str = "dist") -> str:
-        """
-        Creates a weekly delta zip bundle containing the cleaned issue PGN
-        and metadata JSON for direct download or app consumption.
-        """
-        out_dir = Path(output_dir)
-        out_dir.mkdir(parents=True, exist_ok=True)
-        zip_path = out_dir / f"twic_{issue}.zip"
+    def missing_batches(self, target, baseline):
+        with closing(self.get_connection()) as db:
+            done = {row[0] for row in db.execute("SELECT issue FROM processed_issues")}
+        if baseline not in done or target < max(done):
+            raise ValueError("Missing baseline or stale target")
+        return [n for n in range(baseline+1, target+1) if n not in done]
 
-        pgn_file = Path(cleaned_pgn_path)
-        with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
-            zf.write(pgn_file, arcname=f"twic_{issue}.pgn")
+    def create_weekly_delta_package(self, issue, output_dir="dist", source=TWIC):
+        """Both formats come from the very same committed rows."""
+        path = Path(output_dir) / f"{source.key}_{issue}.zip"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with closing(self.get_connection()) as db:
+            db.execute("BEGIN")
+            rows = [dict(r) for r in db.execute("""
+                SELECT id,twic_issue AS twicIssue,event,site,date,round,white,black,result,
+                       white_elo AS whiteElo,black_elo AS blackElo,eco,pgn
+                FROM games WHERE twic_issue=? ORDER BY id""", (issue,))]
+            expected = db.execute("SELECT games_count FROM processed_issues WHERE issue=?", (issue,)).fetchone()
+            if not rows or not expected or expected[0] != len(rows):
+                raise ValueError(f"Inconsistent batch {issue}")
+        with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
+            zf.writestr(path.stem + ".pgn", "\n\n".join(row["pgn"].strip() for row in rows) + "\n")
+            zf.writestr("games.json", json.dumps(rows, ensure_ascii=False, separators=(",", ":")))
+        return str(path)
 
-        return str(zip_path)
+    def checkpoint(self):
+        with closing(self.get_connection()) as db:
+            if db.execute("PRAGMA wal_checkpoint(TRUNCATE)").fetchone()[0]:
+                raise RuntimeError("Database busy, cannot publish an incomplete snapshot")

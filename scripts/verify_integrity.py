@@ -131,6 +131,21 @@ def verify_manifest_checksums(manifest_path: str = "manifest.json") -> bool:
         print(f"❌ manifest.json missing required keys: {missing}")
         return False
 
+    if data["version"] == "2.0":
+        entries = data.get("deltas", [])
+        expected = list(range(data["baseline"] + 1, data["latest_issue"] + 1))
+        if not entries or [d["issue"] for d in entries] != expected or entries[-1] != data["weekly_delta"]:
+            return False
+        release = f"/releases/download/v{data['latest_issue']}/"
+        for asset in [data["master_database"], data["master_pgn"], *entries]:
+            if len(asset.get("sha256", "")) != 64:
+                return False
+            if release in asset["download_url"]:
+                package = mpath.parent / "dist" / Path(asset["download_url"]).name
+                if calculate_sha256(str(package)) != asset["sha256"]:
+                    print(f"Invalid package {package}")
+                    return False
+
     print("   ✅ manifest.json schema conforms to Arcana Chess Studio specification.")
     return True
 

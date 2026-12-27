@@ -55,33 +55,27 @@ jobs:
 
       - name: "Fetch Existing Master Database from Latest Release"
         id: fetch_master
-        continue-on-error: true
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           mkdir -p data dist
-          echo "Checking latest GitHub release for master database..."
-          LATEST_TAG=$(gh release view --json tagName -q .tagName 2>/dev/null || echo "")
-          if [ -n "$LATEST_TAG" ]; then
-            echo "Found previous release $LATEST_TAG. Downloading master database..."
-            gh release download "$LATEST_TAG" -p "arcana_twic_master.db.zst" -D data/ || true
-            if [ -f "data/arcana_twic_master.db.zst" ]; then
-              echo "Decompressing master database with zstd..."
-              zstd -d "data/arcana_twic_master.db.zst" -o "data/arcana_twic_master.db"
-              rm -f "data/arcana_twic_master.db.zst"
-              echo "has_master=true" >> $GITHUB_OUTPUT
-            else
-              echo "has_master=false" >> $GITHUB_OUTPUT
-            fi
-          else
-            echo "No prior release found. Will initialize new database."
-            echo "has_master=false" >> $GITHUB_OUTPUT
-          fi
+          python3 -m unittest discover -s tests
+          # Only extend the snapshot referenced by our committed manifest.
+          LATEST_TAG="v$(jq -er '.latest_issue' manifest.json)"
+          gh release download "$LATEST_TAG" -p "arcana_twic_master.db.zst" -D data/
+          echo "$(jq -er '.master_database.sha256' manifest.json)  data/arcana_twic_master.db.zst" | sha256sum -c -
+          zstd -d data/arcana_twic_master.db.zst -o data/arcana_twic_master.db
+          rm data/arcana_twic_master.db.zst
 
       - name: "Detect & Ingest New TWIC Issue"
         id: ingest
+        env:
+          FORCE_ISSUE: ${{ inputs.force_issue }}
         run: |
           python3 - << 'EOF'
+          import json
+          from src.database.catalog import TWIC
+          from src.api.sync import prepare_updates
           import os
           import sys
           from datetime import datetime, timezone
@@ -96,32 +90,29 @@ jobs:
           current_stats = db.get_stats()
           last_processed = current_stats["latest_issue"]
 
-          force_issue = "${{ inputs.force_issue }}".strip()
+          previous = json.loads(Path("manifest.json").read_text())
+          if last_processed != previous["latest_issue"] or current_stats["total_games"] != previous["total_games"]:
+              raise ValueError("Master does not match manifest")
+          force_issue = os.environ.get("FORCE_ISSUE", "").strip()
           target_issue = int(force_issue) if force_issue else get_latest_twic_issue()
 
           print(f"Latest in DB: {last_processed} | Target TWIC Issue: {target_issue}")
 
-          if target_issue <= last_processed and not force_issue:
+          if target_issue == last_processed and not db.missing_batches(target_issue, 1662):
             print("Database is already up to date with latest TWIC issue.")
             with open(os.environ["GITHUB_OUTPUT"], "a") as gh_out:
                 gh_out.write("new_games=false\n")
                 gh_out.write(f"sync_date={now_str}\n")
             sys.exit(0)
 
-          # Download and ingest target issue
-          print(f"Downloading TWIC {target_issue}...")
-          zip_path = download_twic_zip(target_issue, dest_dir="data/raw_zips", delay_seconds=1.0)
-          pgn_file = extract_pgn_from_zip(zip_path, extract_dir="data/extracted_pgns")
+          def fetch(issue):
+              archive = download_twic_zip(issue, dest_dir="data/raw_zips", delay_seconds=1.0)
+              pgn = Path(extract_pgn_from_zip(archive, extract_dir="data/extracted_pgns"))
+              with pgn.open("r", encoding="utf-8", errors="replace") as stream:
+                  yield from stream_pgn_games(stream, deduplicate=True)
 
-          with open(pgn_file, "r", encoding="utf-8", errors="ignore") as f:
-              games_stream = stream_pgn_games(f, deduplicate=True)
-              inserted = db.ingest_games(target_issue, games_stream)
-
-          print(f"Successfully inserted {inserted:,} games for issue {target_issue}.")
-
-          # Create weekly delta package
-          delta_zip = db.create_weekly_delta_package(target_issue, str(pgn_file), output_dir="dist")
-          pgn_file.unlink(missing_ok=True)
+          release = f"https://github.com/{os.environ['GITHUB_REPOSITORY']}/releases/download/v{target_issue}"
+          inserted, updates = prepare_updates(db, TWIC, 1662, target_issue, previous, release, fetch)
 
           # Export and compress master PGN
           print("Exporting master consolidated PGN...")
@@ -145,9 +136,9 @@ jobs:
               repo_name="${{ github.event.repository.name }}",
               db_file=compressed_db,
               pgn_zip_file="dist/arcana_twic_master.pgn.zip",
-              delta_zip_file=delta_zip,
               delta_games_count=inserted
           )
+          manifest.update(updates)
           write_manifest_files(manifest, ("manifest.json", "web/manifest.json"))
 
           with open(os.environ["GITHUB_OUTPUT"], "a") as gh_out:
@@ -185,12 +176,13 @@ jobs:
 
             ---
             *Source data provided by Mark Crowther at [theweekinchess.com](https://theweekinchess.com). Please support TWIC!*
+          fail_on_unmatched_files: true
           draft: false
           prerelease: false
           files: |
             dist/arcana_twic_master.db.zst
             dist/arcana_twic_master.pgn.zip
-            dist/twic_${{ steps.ingest.outputs.issue }}.zip
+            dist/twic_*.zip
             manifest.json
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -202,7 +194,7 @@ jobs:
           git config user.email "bot@arcanachess.com"
           git add manifest.json web/manifest.json
           git commit -m "chore(sync): update manifest for TWIC issue #${{ steps.ingest.outputs.issue }} [skip ci]" || echo "No changes to commit"
-          git push origin main || true
+          git push origin main
 
       - name: "Setup Pages"
         if: steps.ingest.outputs.new_games == 'true' || github.event_name == 'workflow_dispatch'
