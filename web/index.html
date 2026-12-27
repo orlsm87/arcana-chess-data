@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Arcana Chess Data Cloud | Catálogos de ajedrez</title>
+  <title>Arcana Chess Data | Catálogos de ajedrez</title>
   <meta name="description" content="Descarga los archivos mensuales de Lichess Broadcasts y consulta la colección semanal de TWIC en PGN y SQLite.">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <link rel="stylesheet" href="styles.css?v=broadcasts-1">
+  <link rel="stylesheet" href="styles.css?v=library-2">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -25,16 +25,15 @@
       <div class="brand">
         <span class="brand-icon">♟️</span>
         <div class="brand-text">
-          <span class="brand-title">ARCANA <span class="brand-badge">DATA CLOUD</span></span>
-          <span class="brand-sub">Chess Data Cloud</span>
+          <span class="brand-title">ARCANA <span class="brand-badge">CHESS DATA</span></span>
+
         </div>
       </div>
       <nav class="nav-links">
-        <a href="#manifesto" data-i18n="nav_manifesto">Manifiesto</a>
-        <a href="#scope" data-i18n="nav_scope">Alcance #920</a>
-        <a href="#downloads" data-i18n="nav_downloads">Descargas</a>
-        <a href="#terminal" data-i18n="nav_terminal">Terminal SQL</a>
-        <a href="#attribution" data-i18n="nav_attribution">Atribución TWIC</a>
+        <a href="#downloads" data-i18n="nav_downloads">Colecciones</a>
+        <a href="#manifesto" data-i18n="nav_manifesto">El proyecto</a>
+        <a href="#terminal">SQL</a>
+        <a href="#api" data-i18n="nav_api">Datos</a>
       </nav>
 
       <div class="nav-actions">
@@ -52,47 +51,137 @@
     </div>
   </header>
 
-  <!-- Hero Section -->
-  <section class="hero-section">
-    <div class="container hero-content">
-      <div class="status-tag">
-        <span class="pulse-dot"></span>
-        <span id="sync-status-text" data-i18n="hero_status">SINCRONIZACIÓN ACTIVA • COSTO $0/MES</span>
+  <main>
+  <section class="container studio-promo-section" id="studio" aria-labelledby="studio-title">
+    <div class="studio-promo-card">
+      <div class="studio-copy">
+        <span class="section-tag" data-i18n="hero_status">ARCANA CHESS DATA</span>
+        <h1 id="studio-title" data-i18n="hero_title">Bases de datos para <span>Arcana Chess Studio</span></h1>
+        <p data-i18n="hero_desc">Descarga partidas de torneo para preparar tu próximo encuentro. Estudia cómo juega tu rival, compara aperturas y analiza posiciones sin conexión.</p>
+        <a class="btn btn-primary" href="#downloads" data-i18n="hero_btn">Explorar colecciones ↓</a>
       </div>
-      <h1 class="hero-title" data-i18n="hero_title">
-        La Base Maestra de <span class="gradient-text">The Week in Chess</span> en SQLite
-      </h1>
-      <p class="hero-description" data-i18n="hero_desc">
-        Pipeline serverless y autónomo que consolida, sanitiza y comprime más de 12 años de torneos mundiales de TWIC con compresión <strong>Zstandard</strong> e indexación B-Tree ultrarrápida.
-      </p>
-
-      <!-- Live Metrics Cards -->
-      <div class="metrics-grid">
-        <div class="metric-card">
-          <div class="metric-label" data-i18n="stat_total_label">TOTAL PARTIDAS INDEXADAS</div>
-          <div class="metric-value" id="stat-total-games">3,555,967+</div>
-          <div class="metric-sub" data-i18n="stat_total_sub">Deduplicadas y sanitizadas</div>
+      <div class="studio-view">
+        <div class="studio-devices">
+          <button data-device="mac" data-count="7" aria-pressed="true">Mac</button>
+          <button data-device="ipad" data-count="9">iPad</button>
+          <button data-device="duo" data-count="4" data-first="2">iPhone Duo</button>
+          <button data-device="iphone" data-count="9">iPhone</button>
+          <button data-device="watch" data-count="3">Apple Watch</button>
         </div>
-        <div class="metric-card">
-          <div class="metric-label" data-i18n="stat_issue_label">EDICIÓN ACTUAL TWIC</div>
-          <div class="metric-value accent" id="stat-latest-issue">#1662</div>
-          <div class="metric-sub" id="stat-issue-date" data-i18n="stat_issue_sub">Septiembre 2026</div>
-        </div>
-        <div class="metric-card">
-          <div class="metric-label" data-i18n="stat_size_label">TAMAÑO COMPRIMIDO (ZST)</div>
-          <div class="metric-value" id="stat-db-size">~824 MB</div>
-          <div class="metric-sub" data-i18n="stat_size_sub">Descompresión < 2 seg en Mac</div>
-        </div>
-        <div class="metric-card">
-          <div class="metric-label" data-i18n="stat_cycle_label">CICLO DE ACTUALIZACIÓN</div>
-          <div class="metric-value emerald" data-i18n="stat_cycle_val">Lunes 22:00 UTC</div>
-          <div class="metric-sub" data-i18n="stat_cycle_sub">Cron Serverless en GitHub</div>
-        </div>
+        <button class="studio-open" aria-haspopup="dialog">
+          <img fetchpriority="high" alt="">
+          <span aria-hidden="true">⤢</span>
+        </button>
+        <div class="gallery-controls">
+            <button type="button" data-step="-1">←</button>
+            <span aria-live="polite" aria-atomic="true"></span>
+            <button type="button" data-step="1">→</button>
+          </div>
       </div>
     </div>
   </section>
 
-  <!-- FIDE Master & Trainer Manifesto Section -->
+  <section id="downloads" class="container catalog">
+    <div class="section-header">
+      <span class="section-tag" data-i18n="dl_tag">BIBLIOTECA DE PARTIDAS</span>
+      <h2 class="section-title" data-i18n="dl_title">Elige tu colección</h2>
+      <p class="section-sub" data-i18n="dl_sub">Descarga PGN para abrir las partidas en tu programa de ajedrez o SQLite para hacer consultas por jugador, fecha y apertura. Cada colección se actualiza por separado.</p>
+    </div>
+    <nav class="choices" aria-label="Collections">
+      <a href="#twic"><span>The Week in Chess</span><small data-i18n="weekly">Archivo semanal</small></a>
+      <a href="#broadcasts"><span>Lichess Broadcasts</span><small data-i18n="monthly">Archivos mensuales</small></a>
+    </nav>
+    <article id="twic" class="collection">
+      <span class="section-tag" data-i18n="weekly">Archivo semanal</span>
+      <h2>The Week in Chess</h2>
+      <p id="scope" data-i18n="twic_intro">Para seguir la actualidad de los torneos semana a semana. La colección empieza con la edición #920 de TWIC, publicada en junio de 2012. Puedes descargar el histórico o solo la última edición.</p>
+      <div class="tally" id="twic-tally"></div>
+      <p id="twic-error" data-i18n="unavailable" hidden>No pudimos cargar el catálogo. Vuelve a intentarlo más tarde.</p>
+      <div class="downloads-grid" id="twic-files" hidden>
+        <!-- Master SQLite Card -->
+        <div class="download-card featured">
+          <div class="card-tag" data-i18n="card1_tag">CONSULTAS</div>
+
+          <h3 data-i18n="card1_title">Base SQLite</h3>
+          <p data-i18n="card1_desc">Histórico de TWIC con índices para buscar por jugador, fecha y código de apertura ECO. Descomprime el archivo con Zstandard.</p>
+          <div class="file-meta">
+            <span class="meta-item"><code>.db.zst</code></span>
+            <span class="meta-item" id="dl-db-size">—</span>
+          </div>
+          <a id="btn-download-db" class="btn btn-primary btn-block">
+            <span data-i18n="card1_btn">Descargar SQLite</span>
+          </a>
+          <div class="sha-box">
+            <span class="sha-label">SHA-256:</span>
+            <code id="sha-db" class="sha-code">—</code>
+          </div>
+        </div>
+
+        <!-- Master PGN Zip Card -->
+        <div class="download-card">
+          <div class="card-tag" data-i18n="card2_tag">IMPORTACIÓN</div>
+
+          <h3 data-i18n="card2_title">Histórico PGN</h3>
+          <p data-i18n="card2_desc">Las partidas de la colección en un solo PGN. Extrae el ZIP e importa el archivo en tu programa de ajedrez.</p>
+          <div class="file-meta">
+            <span class="meta-item"><code>.pgn.zip</code></span>
+            <span class="meta-item" id="dl-pgn-size">—</span>
+          </div>
+          <a id="btn-download-pgn" class="btn btn-secondary btn-block">
+            <span data-i18n="card2_btn">Descargar PGN</span>
+          </a>
+          <div class="sha-box">
+            <span class="sha-label">SHA-256:</span>
+            <code id="sha-pgn" class="sha-code">—</code>
+          </div>
+        </div>
+
+        <!-- Weekly Delta Card -->
+        <div class="download-card">
+          <div class="card-tag" data-i18n="card3_tag">NOVEDADES</div>
+
+          <h3 data-i18n="card3_title">Última edición</h3>
+          <p data-i18n="card3_desc">Si ya tienes el histórico al día hasta la semana anterior, descarga únicamente las partidas de esta edición.</p>
+          <div class="file-meta">
+            <span class="meta-item" id="dl-delta-name">—</span>
+            <span class="meta-item" id="dl-delta-games">—</span>
+          </div>
+          <a id="btn-download-delta" class="btn btn-secondary btn-block">
+            <span data-i18n="card3_btn">Descargar edición</span>
+          </a>
+          <div class="sha-box">
+            <span class="sha-label" data-i18n="card3_usage_lbl">Formato</span>
+            <code class="sha-code" data-i18n="card3_usage_val">PGN en ZIP</code>
+          </div>
+        </div>
+      </div>
+      <div class="source-note" id="attribution">
+        <p data-i18n="twic_credit">Mark Crowther recopila y publica The Week in Chess. Las ediciones #1 a #919 quedan fuera de esta colección. Consulta el archivo original, sus condiciones y las opciones para apoyar su trabajo.</p>
+        <a href="https://theweekinchess.com/twic" data-i18n="support">Visitar TWIC y apoyar a Mark ↗</a>
+        <a href="manifest.json">manifest.json</a>
+      </div>
+    </article>
+    <article class="collection" id="broadcasts">
+      <span class="section-tag" data-i18n="monthly">Archivos mensuales</span>
+      <h2>Lichess Broadcasts</h2>
+      <p data-i18n="broadcast_description">Estudia las partidas retransmitidas por Lichess de un mes concreto. El mes indica cuándo se publicó el archivo y puede incluir torneos de otras fechas.</p>
+      <div id="broadcast-total" class="tally"></div>
+      <p id="broadcast-error" data-i18n="unavailable" hidden>No pudimos cargar el catálogo. Vuelve a intentarlo más tarde.</p>
+        <div class="broadcast-controls" hidden>
+          <label for="broadcast-month" data-i18n="broadcast_month">Mes de publicación</label>
+          <select id="broadcast-month"></select>
+          <strong id="broadcast-count" aria-live="polite"></strong>
+          <a class="btn btn-secondary" id="broadcast-pgn"></a>
+          <a class="btn btn-secondary" id="broadcast-db"></a>
+        </div>
+        <div class="source-note">
+          <p data-i18n="broadcast_credit">Arcana selecciona partidas estándar con resultado, comprueba la línea principal y elimina comentarios y variantes. Los archivos PGN y SQLite adaptados conservan la licencia CC BY-SA 4.0 de Lichess Broadcasts.</p>
+          <a href="https://database.lichess.org/#broadcasts">Lichess Broadcasts</a>
+          <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
+          <a href="broadcasts.json" data-i18n="broadcast_manifest">Catálogo y sumas SHA-256</a>
+        </div>
+    </article>
+  </section>
   <section class="manifesto-section" id="manifesto">
     <div class="container">
       <div class="manifesto-card">
@@ -113,212 +202,26 @@
               </div>
             </div>
           </div>
-          <span class="manifesto-tag" data-i18n="manifesto_badge">LA PESADILLA DEL AJEDRECISTA</span>
+          <span class="manifesto-tag" data-i18n="manifesto_badge">EL PROYECTO</span>
         </div>
 
         <div class="manifesto-body">
-          <h2 data-i18n="manifesto_heading">
-            Por qué construimos esta herramienta: <span>Basta del infierno de las bases de datos</span>
-          </h2>
+          <h2 data-i18n="manifesto_heading">¿Por qué nació <span>Arcana Chess Data</span>?</h2>
           <div class="manifesto-content">
-            <p data-i18n="manifesto_p1">
-              Cualquiera que haya competido en ajedrez de alto rendimiento o haya tenido alumnos a su cargo conoce esta verdad. Como ajedrecista titulado pero también desde mi formación como <strong>Ingeniero en Sistemas de Información, Maestro en Pedagogía y Doctor en Investigación para la Educación</strong>, la conclusión es tajante: <strong>la gestión caótica y los monopolios cerrados de bases de datos son una pesadilla técnica y una barrera injusta para el aprendizaje</strong>.
-            </p>
-            <p data-i18n="manifesto_p2">
-              Se te daña un disco duro, cambias de computadora o sufres una corrupción de archivos y pierdes años de preparación. O peor aún: un estudiante talentoso o un jugador que recién empieza quiere armar su biblioteca y se encuentra con un muro infranqueable. O pagas cientos de euros a monopolios comerciales por bases de datos cerradas y propietarias, o intentas la tortura de ir a TWIC a descargar <strong>más de 700 archivos ZIP uno por uno</strong>, lidiar con errores de red, nombres mal escritos (<em>"Carlsen, M."</em> vs <em>"Carlsen, Magnus"</em>), duplicados infinitos y el riesgo constante de que el servidor te bloquee la IP por exceso de peticiones.
-            </p>
+            <p data-i18n="manifesto_p1">Preparar una partida suele empezar con otra tarea. Hay que localizar los torneos del rival, reunir archivos y comprobar qué semanas faltan. Como jugador y entrenador, quería dedicar ese tiempo al tablero.</p>
+            <p data-i18n="manifesto_p2">Creamos esta biblioteca para alimentar Arcana Chess Studio y facilitar el estudio en otros programas. Separamos las fuentes para que puedas elegir qué guardar, saber de dónde viene cada partida y actualizar solo lo que te interesa.</p>
 
-            <div class="manifesto-highlight" data-i18n="manifesto_quote">
-              "El análisis de partidas de Grandes Maestros debe ser un derecho formativo universal, no un privilegio reservado a quienes pueden pagar suscripciones abusivas o pasar semanas limpiando archivos de texto corruptos."
-            </div>
-
-            <div class="manifesto-pills">
-              <div class="manifesto-pill">
-                <span class="pill-icon">⚡</span>
-                <h4 data-i18n="pill1_title">Descarga en 1 Clic</h4>
-                <p data-i18n="pill1_desc">Un único archivo maestro SQLite optimizado en lugar de 700+ descargas individuales propensas a fallos.</p>
-              </div>
-              <div class="manifesto-pill">
-                <span class="pill-icon">🧹</span>
-                <h4 data-i18n="pill2_title">Sanitización & Normalización</h4>
-                <p data-i18n="pill2_desc">Nombres FIDE canónicos unificados, jugadas verificadas, tags estandarizados y deduplicación con hash SHA-256.</p>
-              </div>
-              <div class="manifesto-pill">
-                <span class="pill-icon">🆓</span>
-                <h4 data-i18n="pill3_title">Costo $0 para Siempre</h4>
-                <p data-i18n="pill3_desc">Construido 100% en infraestructura serverless abierta para garantizar acceso gratuito y perpetuo a la comunidad.</p>
-              </div>
-            </div>
           </div>
         </div>
       </div>
     </div>
   </section>
-
-  <!-- Historical Scope & Transparency Section (#920+) -->
-  <section class="scope-section" id="scope">
-    <div class="container">
-      <div class="scope-card">
-        <div class="scope-header">
-          <span class="section-tag" data-i18n="scope_tag">TRANSPARENCIA TÉCNICA</span>
-          <h2 class="section-title" data-i18n="scope_title">Alcance del Archivo: ¿Por qué iniciamos en TWIC #920?</h2>
-          <p class="section-sub" data-i18n="scope_desc">
-            Explicación transparente de la cobertura histórica actual y los motivos técnicos de preservación del servidor de TWIC.
-          </p>
-        </div>
-
-        <div class="scope-grid">
-          <div class="scope-block active-era">
-            <span class="scope-badge emerald" data-i18n="scope_era1_badge">ERA MODERNA CONSOLIDADA (100% ACTIVA)</span>
-            <h3 data-i18n="scope_era1_title">Ediciones TWIC #920 a #1662+ (Junio 2012 – Presente)</h3>
-            <p data-i18n="scope_era1_p1">
-              En junio de 2012 (edición #920), Mark Crowther migró la arquitectura de distribución web de <em>The Week in Chess</em> a su formato público actual (<code>twic{N}g.zip</code>).
-            </p>
-            <p data-i18n="scope_era1_p2">
-              Nuestra nube cubre <strong>el 100% ininterrumpido de estas 743 semanas consecutivas</strong> (más de 3.55 millones de partidas), garantizando que ningún torneo de la era moderna falte en tu base.
-            </p>
-            <ul>
-              <li data-i18n="scope_era1_li1">743 ediciones semanales consecutivas procesadas sin huecos.</li>
-              <li data-i18n="scope_era1_li2">3,555,967 partidas maestras indexadas y deduplicadas.</li>
-              <li data-i18n="scope_era1_li3">Sincronización semanal automática todos los lunes a las 22:00 UTC.</li>
-            </ul>
-          </div>
-
-          <div class="scope-block legacy-era">
-            <span class="scope-badge muted" data-i18n="scope_era2_badge">TWIC #1 A #919 · ARCHIVO HISTÓRICO</span>
-            <h3 data-i18n="scope_era2_title">Apoya el trabajo de Mark Crowther</h3>
-            <p data-i18n="scope_era2_p1">Arcana Chess Data comienza deliberadamente en la edición TWIC #920, de junio de 2012. Las primeras 919 ediciones quedan fuera de nuestra colección.</p>
-            <p data-i18n="scope_era2_p2">Para acceder a la colección completa desde 1994, te recomendamos apoyar directamente a Mark Crowther mediante el programa de donaciones de The Week in Chess.</p>
-            <p data-i18n="scope_era2_p3">Así contribuyes a que Mark pueda seguir publicando TWIC cada semana.</p>
-            <a class="attr-btn highlight" href="https://theweekinchess.com/twic" target="_blank" rel="noopener noreferrer" data-i18n="scope_era2_btn">♟ Obtener la colección histórica oficial de TWIC</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Promotion Banner: Arcana Chess Studio -->
-  <section class="container studio-promo-section" id="studio" aria-labelledby="studio-title">
-    <div class="studio-promo-card">
-      <div class="studio-copy">
-        <span class="section-tag" data-i18n="promo_badge">VISTA PREVIA</span>
-        <h2 id="studio-title" data-i18n="promo_title">Diseñado para <span>Arcana Chess Studio</span></h2>
-        <p data-i18n="promo_desc">Busca partidas de maestros, explora aperturas y analiza cada jugada con Stockfish. Elige un dispositivo para ver la app en acción.</p>
-        <div class="studio-devices">
-          <button data-device="mac" data-count="7" aria-pressed="true">Mac</button>
-          <button data-device="ipad" data-count="9">iPad</button>
-          <button data-device="duo" data-count="4" data-first="2">iPhone Duo</button>
-          <button data-device="iphone" data-count="9">iPhone</button>
-          <button data-device="watch" data-count="3">Apple Watch</button>
-        </div>
-      </div>
-      <div class="studio-view">
-        <button class="studio-open" aria-haspopup="dialog">
-          <img loading="lazy" alt="">
-          <span aria-hidden="true">⤢</span>
-        </button>
-        <div class="gallery-controls">
-            <button type="button" data-step="-1">←</button>
-            <span aria-live="polite" aria-atomic="true"></span>
-            <button type="button" data-step="1">→</button>
-          </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Download Hub Section -->
-  <section class="download-section" id="downloads">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-tag" data-i18n="dl_tag">DISTRIBUCIÓN COMUNITARIA</span>
-        <h2 class="section-title" data-i18n="dl_title">Descargas Directas sin Registro</h2>
-        <p class="section-sub" data-i18n="dl_sub">Alojadas en la CDN global de GitHub Releases con ancho de banda y velocidad ilimitada.</p>
-      </div>
-
-      <div class="downloads-grid">
-        <!-- Master SQLite Card -->
-        <div class="download-card featured">
-          <div class="card-tag" data-i18n="card1_tag">RECOMENDADO PARA APPS</div>
-          <div class="card-icon">🗄️</div>
-          <h3 data-i18n="card1_title">Base de Datos Maestra SQLite</h3>
-          <p data-i18n="card1_desc">3.55M de partidas desde TWIC 920 a la actualidad, estructurada en SQLite 3 con índices en Blancas, Negras, ECO y Fecha. Comprimida con Zstandard.</p>
-          <div class="file-meta">
-            <span class="meta-item">Formato: <code>.sqlite3.zst</code></span>
-            <span class="meta-item" id="dl-db-size">Peso: 824.0 MB</span>
-          </div>
-          <a id="btn-download-db" href="https://github.com/orlsm87/arcana-chess-data/releases/download/v1662/arcana_twic_master.db.zst" class="btn btn-primary btn-block">
-            <span data-i18n="card1_btn">⬇️ Descargar Master SQLite (.zst)</span>
-          </a>
-          <div class="sha-box">
-            <span class="sha-label">SHA-256:</span>
-            <code id="sha-db" class="sha-code">6fb9a82f5503011edf63a1e357603afeedef76a79604cf9a926213cbfe2f93b6</code>
-          </div>
-        </div>
-
-        <!-- Master PGN Zip Card -->
-        <div class="download-card">
-          <div class="card-tag" data-i18n="card2_tag">COMPATIBILIDAD UNIVERSAL</div>
-          <div class="card-icon">📜</div>
-          <h3 data-i18n="card2_title">Archivo PGN Consolidado</h3>
-          <p data-i18n="card2_desc">Todas las partidas históricas en formato estándar PGN compatible con cualquier software de ajedrez (ChessBase, SCID, Fritz, Lichess, Chess.com y próximamente Arcana Chess Studio).</p>
-          <div class="file-meta">
-            <span class="meta-item">Formato: <code>.pgn.zip</code></span>
-            <span class="meta-item" id="dl-pgn-size">Peso: 778.5 MB</span>
-          </div>
-          <a id="btn-download-pgn" href="https://github.com/orlsm87/arcana-chess-data/releases/download/v1662/arcana_twic_master.pgn.zip" class="btn btn-secondary btn-block">
-            <span data-i18n="card2_btn">⬇️ Descargar Master PGN (.zip)</span>
-          </a>
-          <div class="sha-box">
-            <span class="sha-label">SHA-256:</span>
-            <code id="sha-pgn" class="sha-code">17057887ebe326021fb6fa48d37361d3c17b8aad36566aa014009248cc98fef8</code>
-          </div>
-        </div>
-
-        <!-- Weekly Delta Card -->
-        <div class="download-card">
-          <div class="card-tag" data-i18n="card3_tag">ACTUALIZACIÓN SEMANAL</div>
-          <div class="card-icon">⚡</div>
-          <h3 data-i18n="card3_title">Parche Semanal (Delta)</h3>
-          <p data-i18n="card3_desc">Únicamente las partidas de la última edición de TWIC. Ideal para mantener tu base de datos al día sin descargar todo el archivo acumulado.</p>
-          <div class="file-meta">
-            <span class="meta-item" id="dl-delta-name">Edición: TWIC #1662</span>
-            <span class="meta-item" id="dl-delta-games">Partidas: 6,615</span>
-          </div>
-          <a id="btn-download-delta" href="https://github.com/orlsm87/arcana-chess-data/releases/download/v1662/twic_1662.zip" class="btn btn-secondary btn-block">
-            <span data-i18n="card3_btn">⬇️ Descargar Última Edición (.zip)</span>
-          </a>
-          <div class="sha-box">
-            <span class="sha-label" data-i18n="card3_usage_lbl">Uso:</span>
-            <code class="sha-code" data-i18n="card3_usage_val">Importación incremental en Arcana</code>
-          </div>
-        </div>
-      </div>
-      <article class="download-card" id="broadcasts" hidden>
-        <h3>Lichess Broadcasts</h3>
-        <p data-i18n="broadcast_description"></p>
-        <div class="broadcast-controls">
-          <label for="broadcast-month" data-i18n="broadcast_month"></label>
-          <select id="broadcast-month"></select>
-          <strong id="broadcast-count" aria-live="polite"></strong>
-          <a class="btn btn-secondary" id="broadcast-pgn"></a>
-          <a class="btn btn-secondary" id="broadcast-db"></a>
-        </div>
-        <div class="broadcast-credit">
-          <a href="https://database.lichess.org/#broadcasts">Lichess Broadcasts</a> ·
-          <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> ·
-          <a href="broadcasts.json" data-i18n="broadcast_manifest"></a>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <!-- Interactive Terminal Simulator -->
   <section class="terminal-section" id="terminal">
     <div class="container">
       <div class="section-header">
-        <span class="section-tag" data-i18n="term_tag">CONSULTAS A MÁXIMA VELOCIDAD</span>
-        <h2 class="section-title" data-i18n="term_title">Prueba la Arquitectura SQLite</h2>
-        <p class="section-sub" data-i18n="term_sub">Ejecuta consultas de ejemplo para ver la estructura de campos y el poder de los índices B-Tree.</p>
+        <span class="section-tag" data-i18n="term_tag">EJEMPLOS PARA DESARROLLADORES</span>
+        <h2 class="section-title" data-i18n="term_title">Consultas en SQLite</h2>
+        <p class="section-sub" data-i18n="term_sub">Explora tres consultas de ejemplo sobre el esquema de TWIC. Los resultados son ilustrativos y se muestran sin consultar la base real.</p>
       </div>
 
       <div class="terminal-box">
@@ -328,16 +231,16 @@
             <span class="btn-dot min"></span>
             <span class="btn-dot max"></span>
           </div>
-          <span class="terminal-title">arcana-sqlite3 — arcana_twic_master.db (WAL Mode)</span>
-          <div class="terminal-badge">READY</div>
+          <span class="terminal-title">arcana-sqlite3 — arcana_twic_master.db</span>
+          <div class="terminal-badge">DEMO</div>
         </div>
 
         <!-- Query Presets -->
         <div class="terminal-presets">
-          <span class="presets-label" data-i18n="term_presets_lbl">Consultas Rápidas:</span>
+          <span class="presets-label" data-i18n="term_presets_lbl">Ejemplos</span>
           <button class="preset-btn active" data-query="carlsen" data-i18n="preset_carlsen">Magnus Carlsen con Negras (C88)</button>
           <button class="preset-btn" data-query="kasparov" data-i18n="preset_kasparov">Garry Kasparov en TWIC</button>
-          <button class="preset-btn" data-query="openings" data-i18n="preset_openings">Top 5 Aperturas Más Populares</button>
+          <button class="preset-btn" data-query="openings" data-i18n="preset_openings">Aperturas frecuentes</button>
         </div>
 
         <div class="terminal-screen" id="terminal-screen">
@@ -357,49 +260,24 @@
   <section class="api-section" id="api">
     <div class="container">
       <div class="section-header">
-        <span class="section-tag" data-i18n="api_tag">ESPECIFICACIÓN CDN</span>
-        <h2 class="section-title" data-i18n="api_title">API REST Estática (manifest.json)</h2>
-        <p class="section-sub" data-i18n="api_sub">Servida con latencia mínima a través de GitHub Pages / CDN para sincronización de clientes desktop y bots.</p>
+        <span class="section-tag" data-i18n="api_tag">INTEGRACIÓN</span>
+        <h2 class="section-title" data-i18n="api_title">Catálogos para aplicaciones</h2>
+        <p class="section-sub" data-i18n="api_sub">Cada archivo JSON indica qué paquetes están disponibles, dónde descargarlos y cómo comprobar su integridad con SHA-256.</p>
       </div>
 
-      <div class="code-container">
-        <div class="code-header">
-          <span class="code-tab">manifest.json</span>
-          <span class="code-url">GET https://orlsm87.github.io/arcana-chess-data/manifest.json</span>
-        </div>
-        <pre class="code-block"><code id="manifest-display">Cargando especificación manifest.json en vivo...</code></pre>
+      <div class="choices">
+        <a href="manifest.json"><span>TWIC</span><small>manifest.json</small></a>
+        <a href="broadcasts.json"><span>Lichess Broadcasts</span><small>broadcasts.json</small></a>
       </div>
     </div>
   </section>
-
-  <!-- Attribution & Ethics Section -->
-  <section class="attribution-section" id="attribution">
-    <div class="container">
-      <div class="attribution-card">
-        <div class="attr-icon">🤝</div>
-        <div class="attr-content">
-          <h3 data-i18n="attr_title">Reconocimiento Formal y Ética: The Week in Chess (TWIC)</h3>
-          <p data-i18n="attr_p1">
-            <strong>Arcana Chess Data Cloud</strong> es un proyecto independiente. Cada colección conserva su procedencia y sus condiciones de uso.
-          </p>
-          <p data-i18n="attr_p2">
-            La colección TWIC procede del trabajo del periodista de ajedrez <strong>Mark Crowther</strong>, quien ha mantenido TWIC de forma ininterrumpida desde 1994. Reconocemos profundamente su labor histórica para la cultura ajedrecística mundial.
-          </p>
-          <div class="attr-links">
-            <a href="https://theweekinchess.com" target="_blank" class="attr-btn" data-i18n="attr_btn_visit">Visitar theweekinchess.com</a>
-            <a href="https://theweekinchess.com/twic" target="_blank" class="attr-btn highlight" data-i18n="attr_btn_donate">Apoyar / Donar a TWIC</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
+  </main>
   <!-- Footer -->
   <footer class="site-footer">
     <div class="container footer-content">
       <div class="footer-left">
-        <span class="footer-logo">♟️ ARCANA CHESS DATA CLOUD</span>
-        <p data-i18n="footer_sub">Infraestructura serverless de costo $0/mes para la comunidad global de ajedrez.</p>
+        <span class="footer-logo">♟️ ARCANA CHESS DATA</span>
+        <p data-i18n="footer_sub">Biblioteca de partidas para jugadores, entrenadores y desarrolladores.</p>
       </div>
       <div class="footer-right">
         <p><span data-i18n="footer_license">Código bajo licencia MIT · Los datos tienen licencias independientes</span> • <span data-i18n="footer_for">Diseñado para</span> <strong style="color: var(--cyan);">Arcana Chess Studio</strong></p>
@@ -417,6 +295,6 @@
           </div>
   </dialog>
 
-  <script src="app.js?v=broadcasts-1"></script>
+  <script src="app.js?v=library-2"></script>
 </body>
 </html>

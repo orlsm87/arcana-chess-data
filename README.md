@@ -1,8 +1,15 @@
-# ♟️ Arcana Chess Data Cloud
+# ♟️ Arcana Chess Data
 
-[Archivos mensuales de Lichess Broadcasts, licencia y uso local](BROADCASTS.md)
+Una biblioteca de partidas para Arcana Chess Studio y otros programas de ajedrez. Nació para facilitar la preparación de rivales y el estudio de aperturas sin tener que reunir archivos de torneo uno por uno.
 
-Arcana Chess Data prepara archivos PGN y SQLite para Arcana Chess Studio. Cada colección se distribuye por separado. Los permisos de uso dependen de la fuente. La licencia MIT del código no otorga derechos sobre las partidas de terceros.
+| Colección | Cobertura | Descargas |
+|---|---|---|
+| [The Week in Chess](https://orlsm87.github.io/arcana-chess-data/#twic) | Archivo desde la edición 920 y actualización semanal | Histórico SQLite o PGN y última edición |
+| [Lichess Broadcasts](https://orlsm87.github.io/arcana-chess-data/#broadcasts) | Meses publicados en el catálogo | SQLite o PGN por mes |
+
+[Procedencia de Lichess Broadcasts, licencia y uso local](BROADCASTS.md)
+
+Cada colección se distribuye por separado. La licencia MIT del código no otorga derechos sobre las partidas de terceros.
 
 ---
 
