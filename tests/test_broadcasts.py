@@ -88,6 +88,28 @@ class TestBroadcasts(unittest.TestCase):
             publish.assert_called_once()
         self.assertEqual(json.loads(path.read_text())['total_games'], 2)
 
+    def test_backfill_resumes_and_reports_coverage(self):
+        path = self.root/'catalog.json'
+        def fake(url, file):
+            if url.endswith('.txt'):
+                file.write_text(''.join(f'{self.sha}  lichess_db_broadcast_{m}.pgn.zst\n'
+                                        for m in ['2020-01', '2025-01', '2099-01']))
+            else:
+                file.write_bytes(self.archive.read_bytes())
+        with patch.object(b, 'download', fake), patch.object(b, 'release') as publish, patch.object(
+                b, 'build', return_value=dict(source_sha256=self.sha, games=2)):
+            b.sync(path, 1, True)
+            partial = json.loads(path.read_text())
+            self.assertEqual(partial['available_months'], ['2020-01', '2025-01'])
+            self.assertEqual(list(partial['months']), ['2025-01'])
+            b.sync(path, 1, True)
+            b.sync(path, 1, True)
+            self.assertEqual(publish.call_count, 2)
+        complete = json.loads(path.read_text())
+        self.assertEqual(sorted(complete['months']), complete['available_months'])
+        self.assertEqual(complete['total_games'], 4)
+        self.assertEqual(complete['latest'], '2025-01')
+
     def test_local_library(self):
         from src import assemble_broadcasts as a
         from src.database.catalog import library, BROADCASTS
