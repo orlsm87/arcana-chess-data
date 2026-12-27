@@ -45,3 +45,35 @@ class EliteTests(unittest.TestCase):
             report = elite.build(io.BytesIO(data), Path(tmp), hashlib.sha256(data).hexdigest(), 2, len(data))
             self.assertEqual(report['included'],1)
             self.assertEqual(report['stats']['duplicate'],1)
+
+class LocalEliteTests(unittest.TestCase):
+    def test_local_reader_and_resume(self):
+        from scripts import elite_local as local
+        from unittest.mock import patch
+        with TemporaryDirectory() as tmp, patch.object(local, 'SIZE', 8), patch.object(local, 'BLOCK', 4), patch.object(local, 'PIECE', 2):
+            root = Path(tmp)
+            paths = [root/'0.part',root/'1.part']
+            paths[0].write_bytes(b'abcd')
+            paths[1].write_bytes(b'efgh')
+            hashes = b''.join(hashlib.sha1(piece).digest() for piece in [b'ab',b'cd',b'ef',b'gh'])
+            with patch.object(local.subprocess,'run') as curl:
+                for i, path in enumerate(paths):
+                    self.assertEqual(local.fetch(root,i,hashes),path)
+                curl.assert_not_called()
+            reader = local.Reader(paths)
+            self.assertEqual(b''.join(iter(lambda: reader.read(3),b'')), b'abcdefgh')
+            paths[1].write_bytes(b'efgi')
+            self.assertFalse(local.valid(paths[1],1,hashes))
+            paths[1].write_bytes(b'efg')
+            self.assertFalse(local.valid(paths[1],1,hashes))
+
+    def test_crosscheck_rejects_different_pgn(self):
+        import sqlite3
+        from contextlib import closing
+        from scripts.verify_elite import compare
+        with closing(sqlite3.connect(':memory:')) as db:
+            db.execute('CREATE TABLE games(id,white_elo,black_elo,pgn)')
+            db.execute('INSERT INTO games VALUES(1,2400,2500,?)', (GAME.decode(),))
+            self.assertEqual(compare(db, io.BytesIO(GAME+b'\n'), 1)['replayed'], 1)
+            with self.assertRaises(ValueError):
+                compare(db, io.BytesIO(GAME.replace(b'2400', b'2410')+b'\n'), 1)
