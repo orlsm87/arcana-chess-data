@@ -309,12 +309,13 @@ function setupGallery() {
   const close = dialog.querySelector(".studio-close");
   const devices = studio.querySelectorAll("[data-device]");
   let device = devices[0];
+  let slides = device.dataset.slides.split(",");
   let index = 0;
 
   function render() {
     const t = TRANSLATIONS[currentLang];
-    const count = Number(device.dataset.count);
-    const number = (index + Number(device.dataset.first || 1) - 1) % count + 1;
+    const count = slides.length;
+    const number = slides[index];
     const src = `img/studio/${currentLang}/${device.dataset.device}-${String(number).padStart(2, "0")}.webp`;
     const label = `${device.textContent} · ${index + 1} ${t.promo_of} ${count}`;
     open.setAttribute("aria-label", t.promo_zoom + " — " + label);
@@ -330,13 +331,14 @@ function setupGallery() {
   }
 
   function step(delta) {
-    const count = Number(device.dataset.count);
+    const count = slides.length;
     index = (index + delta + count) % count;
     render();
   }
 
   devices.forEach(button => button.addEventListener("click", () => {
     device = button;
+    slides = device.dataset.slides.split(",");
     index = 0;
     devices.forEach(item => item.setAttribute("aria-pressed", item === device));
     render();
