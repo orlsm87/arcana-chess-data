@@ -1,0 +1,60 @@
+name: Lichess Broadcasts monthly catalog
+on:
+  schedule:
+    # Recheck the official list daily. Process only closed, new or corrected months.
+    - cron: '27 9 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/lichess_broadcasts.yml']
+
+concurrency:
+  group: lichess-broadcasts
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  monthly:
+    runs-on: ubuntu-latest
+    environment: github-pages
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - run: python -m unittest discover -s tests
+      - name: Build verified archives, newest first
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LIMIT: ${{ github.event_name == 'push' && '1' || '4' }}
+        run: python -m src.broadcasts --publish --limit "$LIMIT"
+      - name: Commit only the independent catalog
+        id: update
+        if: success() || failure()
+        run: |
+          if [ -f web/broadcasts.json ]; then
+            git add web/broadcasts.json
+            if ! git diff --cached --quiet; then
+              git config user.name "ArcanaDataBot"
+              git config user.email "bot@arcanachess.com"
+              git commit -m "Actualiza catálogo de Lichess Broadcasts"
+              git pull --rebase origin main
+              git push origin main
+              echo "changed=true" >> "$GITHUB_OUTPUT"
+            fi
+          fi
+      - uses: actions/upload-pages-artifact@v3
+        if: always() && steps.update.outputs.changed == 'true'
+        with:
+          path: web
+      - uses: actions/deploy-pages@v4
+        if: always() && steps.update.outputs.changed == 'true'

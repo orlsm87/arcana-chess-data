@@ -2,3 +2,4 @@
 # The core pipeline is zero-dependency (Python 3 stdlib), but these enhance performance:
 zstandard>=0.22.0
 pytest>=8.0.0
+chess==1.11.2
