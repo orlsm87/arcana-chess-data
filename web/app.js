@@ -11,7 +11,11 @@ const TRANSLATIONS = {
     "badge_ped": "🎓 Mtro. en Pedagogía y Práctica Docente",
     "broadcast_credit": "Arcana selecciona partidas estándar con resultado, comprueba la línea principal y elimina comentarios y variantes. Los archivos PGN y SQLite adaptados conservan la licencia CC BY-SA 4.0 de Lichess Broadcasts.",
     "broadcast_description": "Lichess publica un archivo de retransmisiones por mes desde enero de 2020. Arcana revisa el índice a diario e incorpora cada mes cerrado y sus correcciones. La fecha del archivo puede diferir de la fecha del torneo.",
-    "assemble_guide": "Cómo reunir todos los meses en SQLite ↗",
+    "master_title": "Base maestra de Lichess Broadcasts",
+    "master_download": "Descargar SQLite",
+    "monthly_updates": "Actualizaciones mensuales",
+    "monthly_help": "Si ya tienes la base, puedes incorporar solo los meses nuevos o corregidos con la herramienta de sincronización. También puedes descargar cada mes por separado.",
+    "assemble_guide": "Cómo actualizar tu base SQLite ↗",
     "broadcast_manifest": "Catálogo y sumas SHA-256",
     "broadcast_month": "Mes de publicación",
     "card1_btn": "Descargar SQLite",
@@ -87,7 +91,11 @@ const TRANSLATIONS = {
     "badge_ped": "🎓 M.Ed. in Pedagogy & Teaching Practice",
     "broadcast_credit": "Arcana selects standard games with results, checks the main line and removes comments and variations. The adapted PGN and SQLite files retain the Lichess Broadcasts CC BY-SA 4.0 license.",
     "broadcast_description": "Lichess publishes monthly broadcast archives dating back to January 2020. Arcana checks the index daily and imports each completed month and any corrections. Tournament dates may differ from the archive month.",
-    "assemble_guide": "How to combine all months in SQLite ↗",
+    "master_title": "Lichess Broadcasts master database",
+    "master_download": "Download SQLite",
+    "monthly_updates": "Monthly updates",
+    "monthly_help": "Already have the database? Use the sync tool to import only new or corrected months. You can also download each month separately.",
+    "assemble_guide": "How to update your SQLite database ↗",
     "broadcast_manifest": "Catalog and SHA-256 checksums",
     "broadcast_month": "Publication month",
     "card1_btn": "Download SQLite",
@@ -397,6 +405,9 @@ async function loadBroadcastCatalog() {
   if (!response.ok) throw new Error("Missing catalog");
   const catalog = await response.json();
   if (catalog.source !== "lichess_broadcasts" || catalog.license !== "CC-BY-SA-4.0") throw new Error("Invalid catalog");
+  loadBroadcastMaster(catalog).catch(() => {
+    document.getElementById("broadcast-master").hidden = true;
+  });
   const picker = document.getElementById("broadcast-month");
   const months = Object.keys(catalog.months).sort().reverse();
   if (!months.length) throw new Error("Empty catalog");
@@ -431,5 +442,35 @@ async function loadBroadcastCatalog() {
   }
   render();
   picker.addEventListener("change", render);
+  document.addEventListener("studio-language", render);
+}
+
+
+async function loadBroadcastMaster(catalog) {
+  const response = await fetch("broadcast-master.json", {cache: "no-cache"});
+  if (!response.ok) return;
+  const snapshot = await response.json();
+  const file = snapshot.files["arcana_lichess_broadcasts_master.db.zst"];
+  const months = snapshot.months;
+  if (snapshot.source !== catalog.source || snapshot.license !== catalog.license ||
+      !months.length || !months.every(m => Object.hasOwn(catalog.months, m)) ||
+      !file.download_url.startsWith("https://github.com/orlsm87/arcana-chess-data/releases/download/lichess-master-")) return;
+  function render() {
+    const es = currentLang === "es";
+    const date = new Intl.DateTimeFormat(currentLang, {month:"short", year:"numeric", timeZone:"UTC"});
+    const label = m => date.format(new Date(m + "-01T00:00:00Z"));
+    const range = months.length === 1 ? label(months[0]) : label(months[0]) + " – " + label(months.at(-1));
+    const total = catalog.available_months?.length;
+    const coverage = total ? months.length + (es ? " de " : " of ") + total : months.length;
+    document.getElementById("master-coverage").textContent = range + " · " +
+      formatNumber(snapshot.games) + (es ? " partidas · " : " games · ") +
+      coverage + (es ? " meses incluidos" : " months included");
+    const link = document.getElementById("master-download");
+    link.href = file.download_url;
+    link.textContent = TRANSLATIONS[currentLang].master_download + " · " +
+      (file.bytes / 1048576).toFixed(1) + " MiB (.zst)";
+    document.getElementById("broadcast-master").hidden = false;
+  }
+  render();
   document.addEventListener("studio-language", render);
 }
