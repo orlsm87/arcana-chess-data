@@ -1319,6 +1319,14 @@ code {
   border: 1px solid var(--border-subtle);
 }
 
+.legacy-era .attr-btn {
+  display: inline-block;
+  max-width: 100%;
+  margin-top: 12px;
+  text-align: center;
+  line-height: 1.5;
+}
+
 .scope-block h3 {
   font-size: 1.15rem;
   margin-bottom: 10px;
