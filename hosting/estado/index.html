@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Arcana Chess Data · Estado / Status</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#edf6ff;background:radial-gradient(ellipse at 85% -5%,#124675,transparent 53%),#071423;font:16px/1.5 system-ui,sans-serif;min-height:100vh}main{margin:auto;max-width:960px;padding:34px 5vw 60px}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:14px}header{color:#a9d8ff;font-weight:600}b{font-size:24px;color:#71dcfa}button,a{color:#95e5fb}button{background:#102943;border:1px solid #345678;border-radius:22px;padding:9px 15px;cursor:pointer}h1{font:normal clamp(2.3rem,6vw,3.6rem)/1.08 Georgia,serif;margin:48px 0 14px}p,footer,small{color:#abcded}h2{font-size:1rem;margin:30px 0 10px;letter-spacing:.05em}section{border:1px solid #28455f;border-radius:15px;overflow:hidden;background:#0a2035e0}.row{padding:14px 20px;flex-wrap:wrap}.row+.row{border-top:1px solid #27405c}.row span{flex:1 1 180px}.row strong{font-variant-numeric:tabular-nums}.row small{text-align:right;min-width:74px}a{text-underline-offset:4px}footer{margin:24px 0;font-size:.9rem;flex-wrap:wrap}.ok{color:#68e7bc}.warn{color:#ffcb89}.live{color:#78dfff}#time{font-size:.93rem} @media(max-width:540px){.row{padding:12px 15px;gap:4px}.row span{flex-basis:100%}.row small{text-align:left}header{font-size:14px}}
+</style></head><body><main>
+<header><div><b>♞</b> &nbsp; Arcana Chess Data</div><button id="lang">English</button></header>
+<h1 id="title">Estado de las bases</h1>
+<p id="time" role="status">…</p>
+<h2 id="games"></h2><section id="data"></section>
+<h2 id="pipeline"></h2><section id="jobs"></section>
+<footer><a id="library" href="https://orlsm87.github.io/arcana-chess-data/#downloads"></a><a href="https://github.com/orlsm87/arcana-chess-data/actions">GitHub Actions ↗</a></footer>
+</main>
+<script>
+let es=!navigator.language.startsWith('en'), state;
+const el=id=>document.getElementById(id), t=(a,b)=>es?a:b;
+function add(id,items){
+ const row=document.createElement('div');row.className='row';
+ for(const [tag,text,style,href] of items){
+  const node=document.createElement(tag);node.textContent=text;node.className=style||'';
+  if(href)node.href=href;row.append(node);
+ }
+ el(id).append(row);
+}
+function render(){
+ document.documentElement.lang=t('es','en');
+ el('lang').textContent=t('English','Español');
+ el('title').textContent=t('Estado de las bases','Database status');
+ el('library').textContent=t('Descargar partidas ↗','Download games ↗');
+ el('games').textContent=t('Partidas publicadas','Published games');
+ el('pipeline').textContent=t('Última ejecución por proceso','Latest run by workflow');
+ if(!state){el('time').textContent=t('Esperando la primera lectura del servidor.','Waiting for the first server check.');return}
+ const locale=t('es-MX','en-US'), stale=Date.now()-state.checked*1000>6300000;
+ el('time').textContent=(stale?t('Datos atrasados · ','Stale data · '):'')+t('Consulta del servidor · ','Server check · ')+new Date(state.checked*1000).toLocaleString(locale,{dateStyle:'medium',timeStyle:'short'})+t(' · cada 50 min',' · every 50 min');
+ el('time').className=stale?'warn':'';
+ el('data').replaceChildren();el('jobs').replaceChildren();
+ const names={elite:'Elite 2400+',all:t('Masters · todos los ritmos','Masters · all time controls'),study:t('Masters · estudio','Masters · study'),broadcast:'Lichess Broadcasts',twic:'The Week in Chess'};
+ for(const [key,name] of Object.entries(names)){
+  const [count,period]=state.collections[key];
+  add('data',[['span',name],['strong',count?count.toLocaleString(locale):t('Pendiente','Pending')],['small',period||'—']]);
+ }
+ const tasks={elite_monthly:t('Elite y Masters · extracción','Elite & Masters · extraction'),elite_publish:t('Elite y Masters · publicación','Elite & Masters · publication'),lichess_broadcasts:t('Broadcasts · archivo mensual','Broadcasts · monthly archive'),broadcast_master:t('Broadcasts · base maestra','Broadcasts · master database'),twic_weekly_sync:t('TWIC · sincronización semanal','TWIC · weekly sync')};
+ const labels={success:t('Correcto','Successful'),in_progress:t('En curso','Running'),queued:t('En cola','Queued'),waiting:t('En espera','Waiting'),unknown:t('Sin datos','Unavailable'),failure:t('Falló','Failed'),cancelled:t('Cancelado','Cancelled'),timed_out:t('Tiempo agotado','Timed out')};
+ for(const [key,name] of Object.entries(tasks)){
+  const {status,id}=state.jobs[key],link=id?'https://github.com/orlsm87/arcana-chess-data/actions/runs/'+Number(id):null;
+  add('jobs',[['span',name],[link?'a':'small',(labels[status]||status)+(link?' ↗':''),status==='success'?'ok':['queued','waiting','in_progress'].includes(status)?'live':'warn',link]]);
+ }
+}
+async function read(){
+ try{const r=await fetch('status.json',{cache:'no-store'});if(r.ok)state=await r.json()}catch{}
+ render()
+}
+el('lang').onclick=()=>{es=!es;render()};read();setInterval(read,300000)
+</script></body></html>

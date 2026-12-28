@@ -1,0 +1,23 @@
+name: Cross-check Arcana Elite with Hostinger
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 */3 * * *'
+permissions:
+  actions: write
+  contents: read
+concurrency:
+  group: elite-guard
+  cancel-in-progress: false
+jobs:
+  check:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m scripts.elite_guard
+        env:
+          GH_TOKEN: ${{ github.token }}
