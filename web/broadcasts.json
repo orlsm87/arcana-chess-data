@@ -89,6 +89,289 @@
   "license": "CC-BY-SA-4.0",
   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
   "months": {
+    "2023-03": {
+      "attribution": "Lichess Broadcasts · https://database.lichess.org/#broadcasts\nCC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/\nArcana Chess Data seleccionó partidas estándar con resultado, validó la línea principal, eliminó variantes y comentarios, normalizó PGN y creó índices SQLite.\n",
+      "files": {
+        "arcana_lichess_broadcasts_2023-03.db.zst": {
+          "bytes": 1874020,
+          "download_url": "https://github.com/orlsm87/arcana-chess-data/releases/download/broadcasts-2023-03-3c4fa3599937/arcana_lichess_broadcasts_2023-03.db.zst",
+          "sha256": "c08c267244b28c87a599499c27296e5421c5fc81ac5d7b958db879ab1b229d4b"
+        },
+        "arcana_lichess_broadcasts_2023-03.pgn.zip": {
+          "bytes": 1711123,
+          "download_url": "https://github.com/orlsm87/arcana-chess-data/releases/download/broadcasts-2023-03-3c4fa3599937/arcana_lichess_broadcasts_2023-03.pgn.zip",
+          "sha256": "2f6ea03ecd0de47cd78111b8fdb1b1387b331a74aefeabd26530cea74c37ebb9"
+        }
+      },
+      "games": 6411,
+      "license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "month": "2023-03",
+      "origin": "https://database.lichess.org/broadcast/lichess_db_broadcast_2023-03.pgn.zst",
+      "source": "lichess_broadcasts",
+      "source_sha256": "3c4fa359993716557123ca4f6ba9c73c098a407646fbc909e08f4378db15a910",
+      "stats": {
+        "included": 6411,
+        "incomplete": 358,
+        "invalid": 79,
+        "position": 1,
+        "raw": 6849
+      }
+    },
+    "2023-04": {
+      "attribution": "Lichess Broadcasts · https://database.lichess.org/#broadcasts\nCC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/\nArcana Chess Data seleccionó partidas estándar con resultado, validó la línea principal, eliminó variantes y comentarios, normalizó PGN y creó índices SQLite.\n",
+      "files": {
+        "arcana_lichess_broadcasts_2023-04.db.zst": {
+          "bytes": 2451088,
+          "download_url": "https://github.com/orlsm87/arcana-chess-data/releases/download/broadcasts-2023-04-74174b6a3bd4/arcana_lichess_broadcasts_2023-04.db.zst",
+          "sha256": "3cddc37d034be32c77d07ae8e137112e80e365eb4c77e6c9118540d12fdf0729"
+        },
+        "arcana_lichess_broadcasts_2023-04.pgn.zip": {
+          "bytes": 2434858,
+          "download_url": "https://github.com/orlsm87/arcana-chess-data/releases/download/broadcasts-2023-04-74174b6a3bd4/arcana_lichess_broadcasts_2023-04.pgn.zip",
+          "sha256": "e8603004d030f0e1341e1f79c9f120dddc8300891189845a5a13ac7e005607e5"
+        }
+      },
+      "games": 8969,
+      "license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "month": "2023-04",
+      "origin": "https://database.lichess.org/broadcast/lichess_db_broadcast_2023-04.pgn.zst",
+      "source": "lichess_broadcasts",
+      "source_sha256": "74174b6a3bd4981ac0366cf26258f62f252aabfc790affc35792b16ab04461f8",
+      "stats": {
+        "included": 8969,
+        "incomplete": 1623,
+        "invalid": 297,
+        "raw": 10889
+      }
+    },
+    "2023-05": {
+      "attribution": "Lichess Broadcasts · https://database.lichess.org/#broadcasts\nCC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/\nArcana Chess Data seleccionó partidas estándar con resultado, validó la línea principal, eliminó variantes y comentarios, normalizó PGN y creó índices SQLite.\n",
+      "files": {
+        "arcana_lichess_broadcasts_2023-05.db.zst": {
+          "bytes": 2140382,
+          "download_url": "https://github.com/orlsm87/arcana-chess-data/releases/download/broadcasts-2023-05-1a6c0bba0cce/arcana_lichess_broadcasts_2023-05.db.zst",
+          "sha256": "0e697470f95da5cf929fd882e560512257545289d6f63238187485c0d3aad81e"
+        },
+        "arcana_lichess_broadcasts_2023-05.pgn.zip": {
+          "bytes": 1989721,
+          "download_url": "https://github.com/orlsm87/arcana-chess-data/releases/download/broadcasts-2023-05-1a6c0bba0cce/arcana_lichess_broadcasts_2023-05.pgn.zip",
+          "sha256": "8314b09da4f023f9fc18f0a333cc90ceda3dacf3820b16ee95546552c4417025"
+        }
+      },
+      "games": 7366,
+      "license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "month": "2023-05",
+      "origin": "https://database.lichess.org/broadcast/lichess_db_broadcast_2023-05.pgn.zst",
+      "source": "lichess_broadcasts",
+      "source_sha256": "1a6c0bba0cced51feb50b9e62a85f5713ba4ad957334e056f9713db94f423450",
+      "stats": {
+        "included": 7366,
+        "incomplete": 1131,
+        "invalid": 158,
+        "raw": 8655
+      }
+    },
+    "2023-06": {
+      "attribution": "Lichess Broadcasts · https://database.lichess.org/#broadcasts\nCC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/\nArcana Chess Data seleccionó partidas estándar con resultado, validó la línea principal, eliminó variantes y comentarios, normalizó PGN y creó índices SQLite.\n",
+      "files": {
+        "arcana_lichess_broadcasts_2023-06.db.zst": {
+          "bytes": 4677449,
+          "download_url": "https://github.com/orlsm87/arcana-chess-data/releases/download/broadcasts-2023-06-49cff44dcef9/arcana_lichess_broadcasts_2023-06.db.zst",
+          "sha256": "997f6bf40ec1b0b46428b69ed685c14f67774217aab92664af0fe3cd2298e4d1"
+        },
+        "arcana_lichess_broadcasts_2023-06.pgn.zip": {
+          "bytes": 4305035,
+          "download_url": "https://github.com/orlsm87/arcana-chess-data/releases/download/broadcasts-2023-06-49cff44dcef9/arcana_lichess_broadcasts_2023-06.pgn.zip",
+          "sha256": "33d90bd9b27bc87d8db98508ba13abe963bef7f65ee6140f5167b49733b22dad"
+        }
+      },
+      "games": 16025,
+      "license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "month": "2023-06",
+      "origin": "https://database.lichess.org/broadcast/lichess_db_broadcast_2023-06.pgn.zst",
+      "source": "lichess_broadcasts",
+      "source_sha256": "49cff44dcef9877a4b658118f887a954d67a6875a2da4595ad4b5c72cbb37302",
+      "stats": {
+        "included": 16025,
+        "incomplete": 2206,
+        "invalid": 176,
+        "raw": 18415,
+        "variant": 8
+      }
+    },
+    "2023-07": {
+      "attribution": "Lichess Broadcasts · https://database.lichess.org/#broadcasts\nCC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/\nArcana Chess Data seleccionó partidas estándar con resultado, validó la línea principal, eliminó variantes y comentarios, normalizó PGN y creó índices SQLite.\n",
+      "files": {
+        "arcana_lichess_broadcasts_2023-07.db.zst": {
+          "bytes": 6331308,
+          "download_url": "https://github.com/orlsm87/arcana-chess-data/releases/download/broadcasts-2023-07-895655258162/arcana_lichess_broadcasts_2023-07.db.zst",
+          "sha256": "919d82a1d50bfcc483d5f2b6d64e378447044d91ab57c5e8b11f13f2b0dbc1a5"
+        },
+        "arcana_lichess_broadcasts_2023-07.pgn.zip": {
+          "bytes": 5764968,
+          "download_url": "https://github.com/orlsm87/arcana-chess-data/releases/download/broadcasts-2023-07-895655258162/arcana_lichess_broadcasts_2023-07.pgn.zip",
+          "sha256": "de5c09ead78fc91b4ae2ba2c0ce5f599419dab4ca230249b8b406b328e10263d"
+        }
+      },
+      "games": 21937,
+      "license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "month": "2023-07",
+      "origin": "https://database.lichess.org/broadcast/lichess_db_broadcast_2023-07.pgn.zst",
+      "source": "lichess_broadcasts",
+      "source_sha256": "895655258162edfbfaa7c81529e481772bfdb85495a2363a84f95c4aed55ddc7",
+      "stats": {
+        "included": 21937,
+        "incomplete": 3487,
+        "invalid": 140,
+        "raw": 25568,
+        "variant": 4
+      }
+    },
+    "2023-08": {
+      "attribution": "Lichess Broadcasts · https://database.lichess.org/#broadcasts\nCC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/\nArcana Chess Data seleccionó partidas estándar con resultado, validó la línea principal, eliminó variantes y comentarios, normalizó PGN y creó índices SQLite.\n",
+      "files": {
+        "arcana_lichess_broadcasts_2023-08.db.zst": {
+          "bytes": 3822311,
+          "download_url": "https://github.com/orlsm87/arcana-chess-data/releases/download/broadcasts-2023-08-db8fcee8390c/arcana_lichess_broadcasts_2023-08.db.zst",
+          "sha256": "49c7a727f897371d0c56d480f49a1ee7fc5b5d6117c861bfe2415675e5689d0b"
+        },
+        "arcana_lichess_broadcasts_2023-08.pgn.zip": {
+          "bytes": 3514724,
+          "download_url": "https://github.com/orlsm87/arcana-chess-data/releases/download/broadcasts-2023-08-db8fcee8390c/arcana_lichess_broadcasts_2023-08.pgn.zip",
+          "sha256": "bcd007bba55ee22da1059bb6c347547f43bcf248b99c994170af42e88d1e827d"
+        }
+      },
+      "games": 13030,
+      "license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "month": "2023-08",
+      "origin": "https://database.lichess.org/broadcast/lichess_db_broadcast_2023-08.pgn.zst",
+      "source": "lichess_broadcasts",
+      "source_sha256": "db8fcee8390c2edbf959c197f9da89714ac565d00e10b221afcd769366ea7691",
+      "stats": {
+        "included": 13030,
+        "incomplete": 1472,
+        "invalid": 318,
+        "raw": 14820
+      }
+    },
+    "2023-09": {
+      "attribution": "Lichess Broadcasts · https://database.lichess.org/#broadcasts\nCC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/\nArcana Chess Data seleccionó partidas estándar con resultado, validó la línea principal, eliminó variantes y comentarios, normalizó PGN y creó índices SQLite.\n",
+      "files": {
+        "arcana_lichess_broadcasts_2023-09.db.zst": {
+          "bytes": 3256304,
+          "download_url": "https://github.com/orlsm87/arcana-chess-data/releases/download/broadcasts-2023-09-b11402dab04b/arcana_lichess_broadcasts_2023-09.db.zst",
+          "sha256": "a26cd74808561f1741b3a8b985720a32e83ea5a0129304fb511dc72a99e54c86"
+        },
+        "arcana_lichess_broadcasts_2023-09.pgn.zip": {
+          "bytes": 2996606,
+          "download_url": "https://github.com/orlsm87/arcana-chess-data/releases/download/broadcasts-2023-09-b11402dab04b/arcana_lichess_broadcasts_2023-09.pgn.zip",
+          "sha256": "b11a04c3fdf3376db985ecba02d0fa900d5a8e37662bcb6245d71c9ea07a1f9a"
+        }
+      },
+      "games": 11015,
+      "license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "month": "2023-09",
+      "origin": "https://database.lichess.org/broadcast/lichess_db_broadcast_2023-09.pgn.zst",
+      "source": "lichess_broadcasts",
+      "source_sha256": "b11402dab04b8270942723660956f9258f51aeea687e4f4b95942bc801336be6",
+      "stats": {
+        "included": 11015,
+        "incomplete": 1031,
+        "invalid": 86,
+        "raw": 12132
+      }
+    },
+    "2023-10": {
+      "attribution": "Lichess Broadcasts · https://database.lichess.org/#broadcasts\nCC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/\nArcana Chess Data seleccionó partidas estándar con resultado, validó la línea principal, eliminó variantes y comentarios, normalizó PGN y creó índices SQLite.\n",
+      "files": {
+        "arcana_lichess_broadcasts_2023-10.db.zst": {
+          "bytes": 4643794,
+          "download_url": "https://github.com/orlsm87/arcana-chess-data/releases/download/broadcasts-2023-10-9589177b519c/arcana_lichess_broadcasts_2023-10.db.zst",
+          "sha256": "0f7701c25a4dac36043f4e437905a5b038e40b2efc99461d890cf54096410d6d"
+        },
+        "arcana_lichess_broadcasts_2023-10.pgn.zip": {
+          "bytes": 4253735,
+          "download_url": "https://github.com/orlsm87/arcana-chess-data/releases/download/broadcasts-2023-10-9589177b519c/arcana_lichess_broadcasts_2023-10.pgn.zip",
+          "sha256": "48e65a67b6f03a654393b522a3b54570bc1d6f2a06e376a3247b80de5e772adb"
+        }
+      },
+      "games": 15358,
+      "license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "month": "2023-10",
+      "origin": "https://database.lichess.org/broadcast/lichess_db_broadcast_2023-10.pgn.zst",
+      "source": "lichess_broadcasts",
+      "source_sha256": "9589177b519c848236fe684d28ad3cc2afa80a360755a31376efd7767a247452",
+      "stats": {
+        "included": 15358,
+        "incomplete": 2558,
+        "invalid": 97,
+        "raw": 18013
+      }
+    },
+    "2023-11": {
+      "attribution": "Lichess Broadcasts · https://database.lichess.org/#broadcasts\nCC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/\nArcana Chess Data seleccionó partidas estándar con resultado, validó la línea principal, eliminó variantes y comentarios, normalizó PGN y creó índices SQLite.\n",
+      "files": {
+        "arcana_lichess_broadcasts_2023-11.db.zst": {
+          "bytes": 3617073,
+          "download_url": "https://github.com/orlsm87/arcana-chess-data/releases/download/broadcasts-2023-11-3390ad4bd2f2/arcana_lichess_broadcasts_2023-11.db.zst",
+          "sha256": "9454f15891e58bd743321116ac09933dc7b31121560a7c45334e56298864c545"
+        },
+        "arcana_lichess_broadcasts_2023-11.pgn.zip": {
+          "bytes": 3342341,
+          "download_url": "https://github.com/orlsm87/arcana-chess-data/releases/download/broadcasts-2023-11-3390ad4bd2f2/arcana_lichess_broadcasts_2023-11.pgn.zip",
+          "sha256": "12da66861b1e70fc506f0925770e3076d7d28561d9157540d68c37c77f881940"
+        }
+      },
+      "games": 11869,
+      "license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "month": "2023-11",
+      "origin": "https://database.lichess.org/broadcast/lichess_db_broadcast_2023-11.pgn.zst",
+      "source": "lichess_broadcasts",
+      "source_sha256": "3390ad4bd2f2a5d6ad3a4475723fb591fe8f4bc16926ec9eb1854696f400399c",
+      "stats": {
+        "included": 11869,
+        "incomplete": 436,
+        "invalid": 92,
+        "raw": 12397
+      }
+    },
+    "2023-12": {
+      "attribution": "Lichess Broadcasts · https://database.lichess.org/#broadcasts\nCC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/\nArcana Chess Data seleccionó partidas estándar con resultado, validó la línea principal, eliminó variantes y comentarios, normalizó PGN y creó índices SQLite.\n",
+      "files": {
+        "arcana_lichess_broadcasts_2023-12.db.zst": {
+          "bytes": 5024545,
+          "download_url": "https://github.com/orlsm87/arcana-chess-data/releases/download/broadcasts-2023-12-a2fa6ef6a6d3/arcana_lichess_broadcasts_2023-12.db.zst",
+          "sha256": "0e981f46ee9ac19125f64856f9be3c483726f799b6897dddfd899015979a778f"
+        },
+        "arcana_lichess_broadcasts_2023-12.pgn.zip": {
+          "bytes": 4722204,
+          "download_url": "https://github.com/orlsm87/arcana-chess-data/releases/download/broadcasts-2023-12-a2fa6ef6a6d3/arcana_lichess_broadcasts_2023-12.pgn.zip",
+          "sha256": "fa7eda8d0e72b6ed0d2aa96d43eabefc1fc0413d9d5539548a287abb7e445865"
+        }
+      },
+      "games": 16427,
+      "license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "month": "2023-12",
+      "origin": "https://database.lichess.org/broadcast/lichess_db_broadcast_2023-12.pgn.zst",
+      "source": "lichess_broadcasts",
+      "source_sha256": "a2fa6ef6a6d3bc219c6acbbfded72df45f6aa24111a2cb314153e0b88caf0048",
+      "stats": {
+        "included": 16427,
+        "incomplete": 1267,
+        "invalid": 89,
+        "raw": 17783
+      }
+    },
     "2024-01": {
       "attribution": "Lichess Broadcasts · https://database.lichess.org/#broadcasts\nCC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/\nArcana Chess Data seleccionó partidas estándar con resultado, validó la línea principal, eliminó variantes y comentarios, normalizó PGN y creó índices SQLite.\n",
       "files": {
@@ -1111,6 +1394,6 @@
   },
   "origin": "https://database.lichess.org/#broadcasts",
   "source": "lichess_broadcasts",
-  "total_games": 895903,
+  "total_games": 1024310,
   "version": "1.0"
 }
