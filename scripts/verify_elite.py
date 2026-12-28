@@ -14,7 +14,7 @@ import zipfile
 import chess.pgn
 import zstandard
 from src.api.generate_manifest import calculate_sha256
-from src.elite import NAME, SHA, SIZE, GAMES
+from src.elite import MONTH, SHA, SIZE, GAMES
 
 
 def require(ok, message):
@@ -49,14 +49,16 @@ def compare(db, pgn, count):
     return stats
 
 
-def audit(folder):
+def audit(folder, month=MONTH, checksum=SHA, size=SIZE, games=GAMES):
+    name = 'arcana_lichess_elite_' + month
+    issue = int(month.replace('-', ''))
     report = json.loads((folder/'report.json').read_text())
-    require(report['sha256'] == SHA and report['source_bytes'] == SIZE and
-            report['stats']['raw'] == GAMES, 'Unexpected source')
+    require(report['sha256'] == checksum and report['source_bytes'] == size and
+            report['stats']['raw'] == games, 'Unexpected source')
     with tempfile.TemporaryDirectory() as tmp:
-        dbpath = Path(tmp)/(NAME+'.db')
-        packed = folder/(NAME+'.db.zst')
-        bundle = folder/(NAME+'.pgn.zip')
+        dbpath = Path(tmp)/(name+'.db')
+        packed = folder/(name+'.db.zst')
+        bundle = folder/(name+'.pgn.zip')
         verify_file(packed, report)
         verify_file(bundle, report)
         with zstandard.open(packed,'rb') as f, dbpath.open('wb') as target:
@@ -66,8 +68,8 @@ def audit(folder):
         with closing(sqlite3.connect(dbpath.as_uri()+'?mode=ro',uri=True)) as db:
             require(db.execute('PRAGMA integrity_check').fetchall() == [('ok',)], 'SQLite integrity')
             require(db.execute('SELECT count(*),count(distinct site) FROM games').fetchone() == (n,n), 'Duplicates')
-            require(db.execute('SELECT issue,games_count FROM processed_issues').fetchall() == [(202611,n)], 'Batch')
-            require(dict(db.execute('SELECT key,value FROM metadata'))['source_sha256'] == SHA, 'Provenance')
+            require(db.execute('SELECT issue,games_count FROM processed_issues').fetchall() == [(issue,n)], 'Batch')
+            require(dict(db.execute('SELECT key,value FROM metadata'))['source_sha256'] == checksum, 'Provenance')
             print('Dates', db.execute('SELECT min(date),max(date),count(distinct date) FROM games').fetchone())
             with zipfile.ZipFile(bundle) as arc, arc.open(bundle.stem) as pgn:
                 stats = compare(db,pgn,n)

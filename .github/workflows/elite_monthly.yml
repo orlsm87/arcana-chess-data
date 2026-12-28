@@ -1,6 +1,9 @@
 name: Arcana Elite and Masters monthly
 on:
   workflow_dispatch:
+  schedule:
+    # Check again if Lichess publishes late. Completed months are skipped.
+    - cron: '37 7 2,5,9,15,22,28 * *'
 
 permissions:
   contents: read

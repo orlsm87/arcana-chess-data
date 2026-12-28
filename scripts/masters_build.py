@@ -1,4 +1,4 @@
-"""Create and audit both November Masters packages from the verified two-title extract."""
+"""Create and audit both monthly Masters packages from the verified two-title extract."""
 from collections import Counter, deque
 from concurrent.futures import ProcessPoolExecutor
 from contextlib import closing
@@ -134,25 +134,26 @@ def audit(dbpath, bundle, counts, comparable, elite=None):
     return dict(checks=observations,pairs=pair_counts)
 
 
-def package(output, comparable=False, elite=None):
+def package(output, comparable=False, elite=None, *, month='2026-11', checksum=SHA,
+            size=SIZE, games=GAMES, origin=URL):
     source = json.loads((output/'source.json').read_text())
-    require((source['sha256'],source['bytes'],source['stats']['raw']) == (SHA,SIZE,GAMES), 'Wrong input')
+    require((source['sha256'],source['bytes'],source['stats']['raw']) == (checksum,size,games), 'Wrong input')
     raw = output/'trabajo'/'players.pgn.zst'
     require(calculate_sha256(str(raw)) == source['selected_sha256'], 'Damaged extract')
-    name = PREFIX + ('_180s' if comparable else '')
+    name = 'arcana_elite_masters_' + month + ('_180s' if comparable else '')
     counts = Counter()
     with tempfile.TemporaryDirectory(dir=output) as tmp:
         root = Path(tmp)
         db = MasterDatabase(root/(name+'.db'))
         with zstd.open(raw,'rb') as stream:
-            n = db.ingest_games(202611,selected(stream,counts,comparable))
+            n = db.ingest_games(int(month.replace('-','')),selected(stream,counts,comparable))
         excluded = sum(counts[k] for k in ('excluded_speed','short','invalid','unfinished','duplicate'))
         require(n+excluded == counts['raw'] == source['stats']['both'], 'Mismatch')
         rule = 'Two titles, no online rating minimum. ' + ('180s+, 20 plies minimum.' if comparable else 'All speeds, at least one ply.')
         with closing(db.get_connection()) as conn, conn:
             conn.executemany('INSERT OR REPLACE INTO metadata VALUES(?,?)',[
-                ('source','lichess_elite_masters'),('origin',URL),('source_sha256',SHA),
-                ('license','CC0-1.0'),('month','2026-11'),('selection',rule),('titles',','.join(sorted(TITLES)))])
+                ('source','lichess_elite_masters'),('origin',origin),('source_sha256',checksum),
+                ('license','CC0-1.0'),('month',month),('selection',rule),('titles',','.join(sorted(TITLES)))])
         pgn = root/(name+'.pgn')
         require(db.export_master_pgn(str(pgn)) == n,'PGN count')
         db.checkpoint()
@@ -166,8 +167,8 @@ def package(output, comparable=False, elite=None):
         bundle = root/(name+'.pgn.zip')
         with zipfile.ZipFile(bundle,'w',zipfile.ZIP_DEFLATED) as arc:
             arc.write(pgn,pgn.name)
-            arc.writestr('SOURCE.txt','Lichess · CC0 1.0\n'+URL+'\n'+LICENSE+'\n'+rule+'\n')
-        report = dict(included=n,stats=counts,rule=rule,source_sha256=SHA,
+            arc.writestr('SOURCE.txt','Lichess · CC0 1.0\n'+origin+'\n'+LICENSE+'\n'+rule+'\n')
+        report = dict(included=n,stats=counts,rule=rule,source_sha256=checksum,
                       files={p.name:dict(bytes=p.stat().st_size,sha256=calculate_sha256(str(p)))
                              for p in (db.db_path,packed,pgn,bundle)})
         report.update(audit(db.db_path,bundle,counts,comparable,elite))

@@ -1,4 +1,4 @@
-"""Build the November 2026 Elite pilot from the official standard rated PGN."""
+"""Build monthly Elite editions from the official standard rated PGN."""
 from collections import Counter, deque
 from concurrent.futures import ProcessPoolExecutor
 from contextlib import closing
@@ -150,26 +150,37 @@ def sha_stream(stream):
     return digest.hexdigest()
 
 
-def build(stream, folder, checksum=SHA, expected=GAMES, length=SIZE):
+def build(stream, folder, checksum=SHA, expected=GAMES, length=SIZE, *, month=MONTH, origin=URL, selection=None):
+    """Verify the input stream. For a candidate extract keep the original monthly provenance."""
+    name = 'arcana_lichess_elite_' + month
+    issue = int(month.replace('-', ''))
     start = time.monotonic()
     source = Input(stream)
     stats = Counter()
     folder.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=folder) as tmp:
         root = Path(tmp)
-        db = MasterDatabase(root/(NAME+'.db'))
+        db = MasterDatabase(root/(name+'.db'))
         with zstd.ZstdDecompressor().stream_reader(source, closefd=False, read_across_frames=True) as reader:
-            count = db.ingest_games(202611, filtered(reader, stats))
+            count = db.ingest_games(issue, filtered(reader, stats))
         if (source.size != length or source.digest.hexdigest() != checksum or stats['raw'] != expected
                 or count + stats['invalid'] + stats['short'] + stats['duplicate'] != stats['candidate']
                 or count != stats['blitz'] + stats['rapid'] + stats['classical']):
             raise ValueError(f'Input or count mismatch: {source.size}, {source.digest.hexdigest()}, {stats}')
+        if selection is not None:
+            require_stats = selection['stats']
+            if stats['candidate'] != require_stats['candidate'] or not count:
+                raise ValueError('Inconsistent Elite candidates')
+            stats.update({k:v for k,v in require_stats.items() if k not in ('raw','candidate','uncompressed_bytes','both')})
+            stats['raw'] = require_stats['raw']
+            stats['uncompressed_bytes'] = require_stats['uncompressed_bytes']
+            checksum, length = selection['sha256'], selection['bytes']
         print('Source verified', stats, flush=True)
         with closing(db.get_connection()) as conn, conn:
             conn.executemany('INSERT OR REPLACE INTO metadata VALUES (?,?)', [
-                ('source','lichess_elite'), ('month',MONTH), ('origin',URL), ('license','CC0-1.0'),
-                ('source_sha256',checksum), ('total_games',str(count)), ('latest_issue','202611')])
-        pgn = root/(NAME+'.pgn')
+                ('source','lichess_elite'), ('month',month), ('origin',origin), ('license','CC0-1.0'),
+                ('source_sha256',checksum), ('total_games',str(count)), ('latest_issue',str(issue))])
+        pgn = root/(name+'.pgn')
         if db.export_master_pgn(str(pgn)) != count:
             raise ValueError('PGN count mismatch')
         db.checkpoint()
@@ -180,31 +191,33 @@ def build(stream, folder, checksum=SHA, expected=GAMES, length=SIZE):
             if conn.execute('PRAGMA integrity_check').fetchall() != [('ok',)]:
                 raise ValueError('SQLite integrity failed')
             actual = conn.execute("""SELECT count(*), count(distinct site) FROM games
-                                     WHERE min(white_elo,black_elo)>=2400 AND twic_issue=202611
-                                     AND result IN ('1-0','0-1','1/2-1/2')""").fetchone()
+                                     WHERE min(white_elo,black_elo)>=2400 AND twic_issue=?
+                                     AND result IN ('1-0','0-1','1/2-1/2')""",(issue,)).fetchone()
             if actual != (count, count):
                 raise ValueError('SQLite selection mismatch')
-        packed = root/(NAME+'.db.zst')
+        packed = root/(name+'.db.zst')
         with db.db_path.open('rb') as original, packed.open('wb') as target:
             zstd.ZstdCompressor(level=8).copy_stream(original, target)
         with zstd.open(packed,'rb') as check:
             digest = sha_stream(check)
         if digest != calculate_sha256(str(db.db_path)):
             raise ValueError('SQLite roundtrip failed')
-        bundle = root/(NAME+'.pgn.zip')
+        bundle = root/(name+'.pgn.zip')
         with zipfile.ZipFile(bundle, 'w', zipfile.ZIP_DEFLATED) as z:
             z.write(pgn, pgn.name)
-            z.writestr('SOURCE.txt', 'Lichess standard rated · CC0 1.0\n'+URL+'\n'+LICENSE+'\nArcana Elite 2400+, 180s+, 20 plies minimum.\n')
+            z.writestr('SOURCE.txt', 'Lichess standard rated · CC0 1.0\n'+origin+'\n'+LICENSE+'\nArcana Elite 2400+, 180s+, 20 plies minimum.\n')
         with zipfile.ZipFile(bundle) as z, z.open(pgn.name) as fh:
             if sha_stream(fh) != calculate_sha256(str(pgn)):
                 raise ValueError('PGN roundtrip failed')
-        report = dict(origin=URL, source_bytes=source.size, sha256=checksum, stats=stats,
+        report = dict(origin=origin, source_bytes=length, sha256=checksum, stats=stats,
                       included=count, seconds=round(time.monotonic()-start,2),
                       files={f.name:dict(bytes=f.stat().st_size,sha256=calculate_sha256(str(f)))
                              for f in (db.db_path, pgn, packed, bundle)})
         path = root/'report.json'
         path.write_text(json.dumps(report, indent=2)+'\n')
         print(path.read_text())
+        if selection is not None:
+            db.db_path.replace(folder/db.db_path.name)
         for asset in (packed,bundle,path):
             asset.replace(folder/asset.name)
         return report

@@ -36,3 +36,28 @@ class Monthly(unittest.TestCase):
             with self.assertRaises(ValueError):
                 m.extract(m.Blocks(source,pool),m.Month('2027-01','bad',len(data),2),root)
             self.assertFalse((root/'source.json').exists())
+
+    def test_end_to_end(self):
+        from scripts.elite_release import prepare, record, check_remote, assets
+        import io
+        game = titled().replace(b'1500', b'2410')
+        data = zstandard.ZstdCompressor().compress(game + GAME.replace(b'abcdef01',b'abcdef02') +
+                  titled().replace(b'abcdef01',b'abcdef03').replace(b'180+0',b'60+0'))
+        source = m.Month('2027-01',hashlib.sha256(data).hexdigest(),len(data),3)
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            m.extract(io.BytesIO(data),source,root)
+            entry = prepare(root,source)
+            self.assertEqual([v['included'] for v in entry['editions'].values()],[2,2,1])
+            remote = {'assets':[dict(name=name,size=f['bytes'],digest='sha256:'+f['sha256'])
+                                for name,f in assets(entry)]}
+            self.assertEqual(len(remote['assets']),6)
+            check_remote(entry, remote, 'elite-2027-01')
+            remote['assets'][0]['size'] += 1
+            with self.assertRaises(ValueError):
+                check_remote(entry,remote,'elite-2027-01')
+            record(root,entry)
+            with self.assertRaises(ValueError):
+                record(root,entry)
+            self.assertEqual(json.loads((root/'elite.json').read_text())['latest'],'2027-01')
+            self.assertEqual(set(json.loads((root/'masters.json').read_text())['editions']),{'all','study'})
