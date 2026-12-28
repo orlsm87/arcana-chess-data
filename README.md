@@ -5,7 +5,8 @@ Una biblioteca de partidas para Arcana Chess Studio y otros programas de ajedrez
 | Colección | Cobertura | Descargas |
 |---|---|---|
 | [The Week in Chess](https://orlsm87.github.io/arcana-chess-data/#twic) | Archivo desde la edición 920 y actualización semanal | Histórico SQLite o PGN y última edición |
-| [Lichess Broadcasts](https://orlsm87.github.io/arcana-chess-data/#broadcasts) | Histórico desde enero de 2020 en proceso de carga y actualización mensual | [SQLite consolidado y actualizaciones](BROADCASTS.md#actualización) o PGN por mes |
+| [Lichess Broadcasts](https://orlsm87.github.io/arcana-chess-data/#broadcasts) | Desde enero de 2020 con actualización mensual | [SQLite consolidado y actualizaciones](BROADCASTS.md#actualización) o PGN por mes |
+| [Arcana Elite Masters](https://orlsm87.github.io/arcana-chess-data/#masters) | Piloto de noviembre de 2026 entre titulados, sin mínimo de rating | [SQLite y PGN](https://github.com/orlsm87/arcana-chess-data/releases/tag/elite-masters-2026-11) |
 
 [Procedencia de Lichess Broadcasts, licencia y uso local](BROADCASTS.md)
 

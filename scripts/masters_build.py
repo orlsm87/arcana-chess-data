@@ -98,7 +98,7 @@ def selected(stream, counts, comparable):
 
 
 def audit(dbpath, bundle, counts, comparable, elite=None):
-    n = sum(counts[k] for k in SPEEDS)
+    n = sum(counts.get(k, 0) for k in SPEEDS)
     observations = Counter()
     pair_counts = Counter()
     samples = {round((n-1)*i/999)+1 for i in range(1000)}
@@ -130,7 +130,7 @@ def audit(dbpath, bundle, counts, comparable, elite=None):
                     observations['replayed'] += 1
             require(not pgn.read(1) and observations['replayed']==len(samples), 'Sample')
         for pace in SPEEDS:
-            require(counts[pace] == observations[pace], pace)
+            require(counts.get(pace, 0) == observations[pace], pace)
     return dict(checks=observations,pairs=pair_counts)
 
 

@@ -870,3 +870,9 @@ html { scroll-padding-top: 88px; }
 .broadcast-master p, .collection [data-i18n="monthly_help"] { margin: 8px 0 16px; }
 .master-info { display: inline-block; color: var(--cyan); margin: 8px 12px; }
 #master-download { white-space: normal; text-align: center; max-width: 100%; }
+
+.masters-grid:not([hidden]) { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,360px),1fr)); gap: 18px; }
+.masters-grid .btn { margin: 4px 0; width: 100%; white-space: normal; }
+.masters-grid .broadcast-master { display: flex; flex-direction: column; margin-bottom: 0; }
+.masters-grid .tally { margin-top: auto; }
+@media (min-width: 1000px) { .choices { grid-template-columns: repeat(3,minmax(0,1fr)); } }

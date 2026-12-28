@@ -1,5 +1,12 @@
 const TRANSLATIONS = {
   "es": {
+    "masters_tag": "Titulados · Noviembre de 2026",
+    "masters_intro": "Estudia partidas de ajedrez online entre dos jugadores con título FIDE o nacional registrado en Lichess. No exigimos un rating mínimo. Elige una sola edición para evitar duplicados.",
+    "masters_all": "Todos los ritmos",
+    "masters_all_info": "Incluye partidas cortas, bullet y ultrabullet con resultado y al menos una jugada legal.",
+    "masters_study": "Selección para estudio",
+    "masters_study_info": "Subconjunto con al menos 3 minutos estimados por jugador y 20 medias jugadas. Usa los mismos criterios de tiempo y duración que Elite 2400+.",
+    "masters_source": "Origen y licencia CC0",
     "api_sub": "Cada archivo JSON indica qué paquetes están disponibles, dónde descargarlos y cómo comprobar su integridad con SHA-256.",
     "api_tag": "INTEGRACIÓN",
     "api_title": "Catálogos para aplicaciones",
@@ -80,6 +87,13 @@ const TRANSLATIONS = {
     "weekly": "Archivo semanal"
   },
   "en": {
+    "masters_tag": "Titled players · November 2026",
+    "masters_intro": "Study online games between two players with FIDE or national titles recorded on Lichess. There is no minimum rating. Choose one edition to avoid duplicates.",
+    "masters_all": "All time controls",
+    "masters_all_info": "Includes short games, bullet and ultrabullet with a recorded result and at least one legal move.",
+    "masters_study": "Study selection",
+    "masters_study_info": "Subset with at least 3 estimated minutes per player and 20 plies. Uses the same time and length filters as Elite 2400+.",
+    "masters_source": "Source and CC0 license",
     "api_sub": "Each JSON file lists available packages, download links and SHA-256 checksums for verifying file integrity.",
     "api_tag": "INTEGRATION",
     "api_title": "Catalogs for apps",
@@ -393,7 +407,7 @@ function setupGallery() {
 document.addEventListener("DOMContentLoaded", () => {
   setLanguage(currentLang);
   setupLanguageSwitcher();
-  for (const [id, load] of [['twic',loadManifest],['broadcast',loadBroadcastCatalog]]) {
+  for (const [id, load] of [['twic',loadManifest],['broadcast',loadBroadcastCatalog],['masters',loadMasters]]) {
     load().catch(() => { document.getElementById(id+'-error').hidden = false; });
   }
   setupTerminal();
@@ -473,4 +487,32 @@ async function loadBroadcastMaster(catalog) {
   }
   render();
   document.addEventListener("studio-language", render);
+}
+
+
+async function loadMasters() {
+  const res = await fetch("masters.json", {cache: "no-cache"});
+  if (!res.ok) throw new Error("Missing Masters catalog");
+  const catalog = await res.json();
+  if (catalog.source !== 'lichess_elite_masters' || catalog.license !== 'CC0-1.0') throw new Error('Invalid catalog');
+  const prefix = 'https://github.com/orlsm87/arcana-chess-data/releases/download/elite-masters-2026-11/';
+  function render() {
+    for (const key of ['all','study']) {
+      const panel = document.getElementById('masters-' + key);
+      const entry = catalog.editions[key];
+      const name = 'arcana_elite_masters_2026-11' + (key === 'study' ? '_180s' : '');
+      panel.querySelector('.tally').textContent = formatNumber(entry.included) +
+        (currentLang === 'es' ? ' partidas' : ' games');
+      for (const [style,ext,label] of [['primary','.db.zst','SQLite ZST'],['secondary','.pgn.zip','PGN ZIP']]) {
+        const file = entry.files[name+ext];
+        if (file.download_url !== prefix+name+ext) throw new Error('Wrong asset');
+        const link = panel.querySelector('.btn-'+style);
+        link.href = file.download_url;
+        link.textContent = label + ' · ' + (file.bytes / 1048576).toFixed(1) + ' MiB';
+      }
+    }
+    document.querySelector('.masters-grid').hidden = false;
+  }
+  render();
+  document.addEventListener('studio-language', render);
 }
