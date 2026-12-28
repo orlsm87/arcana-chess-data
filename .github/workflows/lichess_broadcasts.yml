@@ -24,6 +24,7 @@ jobs:
     timeout-minutes: 120
     # Each sequential batch checks out the latest catalog and skips completed months.
     strategy:
+      fail-fast: false
       max-parallel: 1
       matrix:
         batch: ${{ fromJSON(github.event_name == 'schedule' && '[0]' || '[1,2,3,4,5,6,7,8,9]') }}
@@ -60,6 +61,9 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         if: always() && steps.update.outputs.changed == 'true'
         with:
+          name: pages-broadcasts-${{ matrix.batch }}-${{ github.run_attempt }}
           path: web
       - uses: actions/deploy-pages@v4
         if: always() && steps.update.outputs.changed == 'true'
+        with:
+          artifact_name: pages-broadcasts-${{ matrix.batch }}-${{ github.run_attempt }}
