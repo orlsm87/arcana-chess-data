@@ -6,8 +6,10 @@ from datetime import datetime, timezone
 import http.client
 import io
 import json
+import os
 from pathlib import Path
 import re
+import subprocess
 import sys
 import time
 import urllib.request
@@ -139,11 +141,36 @@ def extract(stream, source, root):
     print(report)
 
 
+def restore(source, root):
+    """Reuse a successful main-branch extraction after a downstream failure."""
+    runs = json.loads(subprocess.check_output([
+        'gh','api','repos/{owner}/{repo}/actions/workflows/elite_monthly.yml/runs'
+        '?branch=main&status=success&per_page=10']))['workflow_runs']
+    for run in runs:
+        if (run['event'] not in ('schedule','workflow_dispatch') or
+                (run.get('head_repository') or {}).get('full_name') != os.environ['GITHUB_REPOSITORY']):
+            continue
+        name = f"candidates-{source.month}-{run['run_attempt']}"
+        artifacts = json.loads(subprocess.check_output([
+            'gh','api',f"repos/{{owner}}/{{repo}}/actions/runs/{run['id']}/artifacts"]))['artifacts']
+        if not any(a['name']==name and not a['expired'] for a in artifacts):
+            continue
+        subprocess.run(['gh','run','download',str(run['id']),'-n',name,'-D',str(root)],check=True)
+        data = json.loads((root/'source.json').read_text())
+        if data['source'] == asdict(source):
+            print('Reusing verified candidates from',run['id'])
+            return True
+        break
+    return False
+
+
 if __name__ == '__main__':
     source = discover()
     print(source or 'Up to date', flush=True)
     if source:
-        with ThreadPoolExecutor(max_workers=4) as pool:
-            extract(Blocks(source,pool), source, Path('dist/month'))
+        root = Path('dist/month')
+        if not (os.getenv('GH_TOKEN') and os.getenv('GITHUB_REPOSITORY') and restore(source, root)):
+            with ThreadPoolExecutor(max_workers=4) as pool:
+                extract(Blocks(source,pool), source, root)
         with open(sys.argv[1], 'a') as out:
             print('month='+source.month, file=out)

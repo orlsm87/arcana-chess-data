@@ -61,3 +61,20 @@ class Monthly(unittest.TestCase):
                 record(root,entry)
             self.assertEqual(json.loads((root/'elite.json').read_text())['latest'],'2027-01')
             self.assertEqual(set(json.loads((root/'masters.json').read_text())['editions']),{'all','study'})
+
+    def test_resume_trusted_artifact(self):
+        source = m.Month('2026-11','abc',50,2)
+        runs = {'workflow_runs': [dict(event='pull_request',head_repository={'full_name':'org/repo'}),
+                                  dict(id=42,event='schedule',head_repository={'full_name':'org/repo'},run_attempt=2)]}
+        artifact = {'artifacts':[dict(name='candidates-2026-11-2',expired=False)]}
+        with tempfile.TemporaryDirectory() as tmp, patch.dict(m.os.environ, GITHUB_REPOSITORY='org/repo'), \
+                patch.object(m.subprocess,'check_output') as api, patch.object(m.subprocess,'run') as download:
+            root = Path(tmp)
+            (root/'source.json').write_text(json.dumps(dict(source=m.asdict(source))))
+            api.side_effect = [json.dumps(runs),json.dumps(artifact)]
+            self.assertTrue(m.restore(source,root))
+            self.assertEqual(download.call_args.args[0][3],'42')
+            artifact['artifacts'][0]['expired'] = True
+            api.side_effect = [json.dumps(runs),json.dumps(artifact)]
+            self.assertFalse(m.restore(source,root))
+            download.assert_called_once()
