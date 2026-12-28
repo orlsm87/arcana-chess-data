@@ -16,12 +16,12 @@
       "files": {
         "arcana_elite_masters_2026-11.db": {
           "bytes": 81940480,
-          "sha256": "d3c584fad7863b886c4ed771cca662e46c12001f14186f5fee1d1149690985db"
+          "sha256": "e2c58f54224bbe0b8efcd1eaa981c02ae73f6625d9bd8b05515d845bf45bd053"
         },
         "arcana_elite_masters_2026-11.db.zst": {
           "bytes": 17245623,
-          "download_url": "https://github.com/orlsm87/arcana-chess-data/releases/download/elite-masters-2026-11/arcana_elite_masters_2026-11.db.zst",
-          "sha256": "459a740954b7f878f0b55d55bcb73571130f399063cf2cc8ef56631f09f15482"
+          "download_url": "https://github.com/orlsm87/arcana-chess-data/releases/download/elite-2026-11/arcana_elite_masters_2026-11.db.zst",
+          "sha256": "9bfbf6dc01d6a082bb54a2e1f585d60b9a9fdfd28e8f021b3d91015711254ad2"
         },
         "arcana_elite_masters_2026-11.pgn": {
           "bytes": 57912872,
@@ -29,8 +29,8 @@
         },
         "arcana_elite_masters_2026-11.pgn.zip": {
           "bytes": 16017455,
-          "download_url": "https://github.com/orlsm87/arcana-chess-data/releases/download/elite-masters-2026-11/arcana_elite_masters_2026-11.pgn.zip",
-          "sha256": "9662120fcff58932ffe0009a34fa505e50645284e54681881a200857bd3118e8"
+          "download_url": "https://github.com/orlsm87/arcana-chess-data/releases/download/elite-2026-11/arcana_elite_masters_2026-11.pgn.zip",
+          "sha256": "a6d5252430369c9fc9f0a0b1a038716deb6ae6af59e774e5960a1652e82ca7cd"
         }
       },
       "included": 60953,
@@ -152,12 +152,12 @@
       "files": {
         "arcana_elite_masters_2026-11_180s.db": {
           "bytes": 24702976,
-          "sha256": "1696aea280f90e12030b6bf68ec7c0b0d2dd0db8e088e6ebe3b835b36ffecb92"
+          "sha256": "04a33c7e888f1ecac5bdef05d8dc6963fafbd9d6f2f67be10bb05e50a8f0979a"
         },
         "arcana_elite_masters_2026-11_180s.db.zst": {
           "bytes": 5203380,
-          "download_url": "https://github.com/orlsm87/arcana-chess-data/releases/download/elite-masters-2026-11/arcana_elite_masters_2026-11_180s.db.zst",
-          "sha256": "e6c7513bd2233ae218685ebbfc6c84244eb730877680cd7d355fa8d73af745e5"
+          "download_url": "https://github.com/orlsm87/arcana-chess-data/releases/download/elite-2026-11/arcana_elite_masters_2026-11_180s.db.zst",
+          "sha256": "b63593583d63ecb3957767952b076345898f531c3750e739eeb8f4fd1a11aa08"
         },
         "arcana_elite_masters_2026-11_180s.pgn": {
           "bytes": 17402582,
@@ -165,8 +165,8 @@
         },
         "arcana_elite_masters_2026-11_180s.pgn.zip": {
           "bytes": 4865761,
-          "download_url": "https://github.com/orlsm87/arcana-chess-data/releases/download/elite-masters-2026-11/arcana_elite_masters_2026-11_180s.pgn.zip",
-          "sha256": "3ccb1d21fe9a181d85d27374b163925768fbe2c5d413d040109b62578ab487ea"
+          "download_url": "https://github.com/orlsm87/arcana-chess-data/releases/download/elite-2026-11/arcana_elite_masters_2026-11_180s.pgn.zip",
+          "sha256": "970f2983b62a2bdf73ca9e2be9da7f45452564ac4b2303fa94c7603e2b714664"
         }
       },
       "included": 18058,
@@ -277,5 +277,7 @@
   "month": "2026-11",
   "origin": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-11.pgn.zst",
   "source": "lichess_elite_masters",
+  "source_bytes": 30885485643,
+  "source_games": 95146393,
   "source_sha256": "6e38c29d29932374257debcf3cf8aab1c19d4aa4f5cccb798a370b9771530774"
 }
