@@ -4,11 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Arcana Chess Data | Catálogos de ajedrez</title>
-  <meta name="description" content="Descarga Arcana Elite Masters, Lichess Broadcasts y The Week in Chess en PGN y SQLite.">
+  <meta name="description" content="Descarga Arcana Elite y Elite Masters, Lichess Broadcasts y The Week in Chess en PGN y SQLite.">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <link rel="stylesheet" href="styles.css?v=library-7">
+  <link rel="stylesheet" href="styles.css?v=library-8">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -88,7 +88,7 @@
     <nav class="choices" aria-label="Collections">
       <a href="#twic"><span>The Week in Chess</span><small data-i18n="weekly">Archivo semanal</small></a>
       <a href="#broadcasts"><span>Lichess Broadcasts</span><small data-i18n="monthly">Archivos mensuales</small></a>
-      <a href="#masters"><span>Arcana Elite Masters</span><small data-i18n="masters_tag">Titulados · Noviembre de 2026</small></a>
+      <a href="#masters"><span>Arcana Elite + Masters</span><small data-i18n="masters_tag">Partidas mensuales de Lichess</small></a>
     </nav>
     <article id="twic" class="collection">
       <span class="section-tag" data-i18n="weekly">Archivo semanal</span>
@@ -203,21 +203,34 @@
         </div>
     </article>
     <article class="collection" id="masters">
-      <span class="section-tag" data-i18n="masters_tag">Titulados · Noviembre de 2026</span>
-      <h2>Arcana Elite Masters</h2>
-      <p data-i18n="masters_intro">Estudia partidas de ajedrez online entre dos jugadores con título FIDE o nacional registrado en Lichess. No exigimos un rating mínimo. Elige una sola edición para evitar duplicados.</p>
+      <span class="section-tag" data-i18n="masters_tag">Partidas mensuales de Lichess</span>
+      <h2>Arcana Elite + Elite Masters</h2>
+      <p data-i18n="masters_intro">Elige por rating o por título. Las colecciones pueden compartir partidas. La selección para estudio ya está incluida en Masters de todos los ritmos.</p>
       <p id="masters-error" data-i18n="unavailable" hidden>No pudimos cargar el catálogo. Vuelve a intentarlo más tarde.</p>
+      <div class="broadcast-controls" id="elite-picker" hidden>
+        <label for="elite-month" data-i18n="broadcast_month">Mes de publicación</label>
+        <select id="elite-month"></select>
+      </div>
       <div class="masters-grid" hidden>
+        <div class="broadcast-master" id="masters-elite" hidden>
+          <h3>Arcana Elite 2400+</h3>
+          <p data-i18n="elite_info">Ambos jugadores tienen al menos 2400 en Lichess. Mínimo de 3 minutos estimados por jugador y 20 medias jugadas. Se excluyen bots.</p>
+          <div class="tally"></div>
+          <a class="btn btn-primary"></a>
+          <a class="btn btn-secondary"></a>
+        </div>
         <div class="broadcast-master" id="masters-all">
+          <strong>Elite Masters</strong>
           <h3 data-i18n="masters_all">Todos los ritmos</h3>
-          <p data-i18n="masters_all_info">Incluye partidas cortas, bullet y ultrabullet con resultado y al menos una jugada legal.</p>
+          <p data-i18n="masters_all_info">Dos titulados FIDE o nacionales, sin mínimo de rating. Incluye bullet y ultrabullet con resultado y al menos una jugada legal.</p>
           <div class="tally"></div>
           <a class="btn btn-primary"></a>
           <a class="btn btn-secondary"></a>
         </div>
         <div class="broadcast-master" id="masters-study">
+          <strong>Elite Masters</strong>
           <h3 data-i18n="masters_study">Selección para estudio</h3>
-          <p data-i18n="masters_study_info">Subconjunto con al menos 3 minutos estimados por jugador y 20 medias jugadas. Usa los mismos criterios de tiempo y duración que Elite 2400+.</p>
+          <p data-i18n="masters_study_info">Dos titulados sin mínimo de rating. Al menos 3 minutos estimados por jugador y 20 medias jugadas.</p>
           <div class="tally"></div>
           <a class="btn btn-primary"></a>
           <a class="btn btn-secondary"></a>
@@ -225,7 +238,7 @@
       </div>
       <div class="source-note">
         <a href="https://database.lichess.org/#standard_games" data-i18n="masters_source">Origen y licencia CC0</a>
-        <a href="masters.json" data-i18n="broadcast_manifest">Catálogo y sumas SHA-256</a>
+        <a id="elite-index" href="elite.json" data-i18n="broadcast_manifest">Catálogo y sumas SHA-256</a>
       </div>
     </article>
   </section>
@@ -314,7 +327,7 @@
 
       <div class="choices">
         <a href="manifest.json"><span>TWIC</span><small>manifest.json</small></a>
-        <a href="masters.json"><span>Arcana Elite Masters</span><small>masters.json</small></a>
+        <a href="elite.json"><span>Arcana Elite + Masters</span><small>elite.json</small></a>
         <a href="broadcasts.json"><span>Lichess Broadcasts</span><small>broadcasts.json</small></a>
       </div>
     </div>
@@ -343,6 +356,6 @@
           </div>
   </dialog>
 
-  <script src="app.js?v=library-7"></script>
+  <script src="app.js?v=library-8"></script>
 </body>
 </html>

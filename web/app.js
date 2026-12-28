@@ -1,11 +1,12 @@
 const TRANSLATIONS = {
   "es": {
-    "masters_tag": "Titulados · Noviembre de 2026",
-    "masters_intro": "Estudia partidas de ajedrez online entre dos jugadores con título FIDE o nacional registrado en Lichess. No exigimos un rating mínimo. Elige una sola edición para evitar duplicados.",
+    "elite_info": "Ambos jugadores tienen al menos 2400 en Lichess. Mínimo de 3 minutos estimados por jugador y 20 medias jugadas. Se excluyen bots.",
+    "masters_tag": "Partidas mensuales de Lichess",
+    "masters_intro": "Elige por rating o por título. Las colecciones pueden compartir partidas. La selección para estudio ya está incluida en Masters de todos los ritmos.",
     "masters_all": "Todos los ritmos",
-    "masters_all_info": "Incluye partidas cortas, bullet y ultrabullet con resultado y al menos una jugada legal.",
+    "masters_all_info": "Dos titulados FIDE o nacionales, sin mínimo de rating. Incluye bullet y ultrabullet con resultado y al menos una jugada legal.",
     "masters_study": "Selección para estudio",
-    "masters_study_info": "Subconjunto con al menos 3 minutos estimados por jugador y 20 medias jugadas. Usa los mismos criterios de tiempo y duración que Elite 2400+.",
+    "masters_study_info": "Dos titulados sin mínimo de rating. Al menos 3 minutos estimados por jugador y 20 medias jugadas.",
     "masters_source": "Origen y licencia CC0",
     "api_sub": "Cada archivo JSON indica qué paquetes están disponibles, dónde descargarlos y cómo comprobar su integridad con SHA-256.",
     "api_tag": "INTEGRACIÓN",
@@ -87,12 +88,13 @@ const TRANSLATIONS = {
     "weekly": "Archivo semanal"
   },
   "en": {
-    "masters_tag": "Titled players · November 2026",
-    "masters_intro": "Study online games between two players with FIDE or national titles recorded on Lichess. There is no minimum rating. Choose one edition to avoid duplicates.",
+    "elite_info": "Both players are rated at least 2400 on Lichess. At least 3 estimated minutes per player and 20 plies. Bots excluded.",
+    "masters_tag": "Monthly Lichess games",
+    "masters_intro": "Choose by rating or title. Collections can overlap. Masters for study is already included in the all-time-controls edition.",
     "masters_all": "All time controls",
-    "masters_all_info": "Includes short games, bullet and ultrabullet with a recorded result and at least one legal move.",
+    "masters_all_info": "Two players with FIDE or national titles, with no rating minimum. Includes bullet and ultrabullet games with a result and at least one legal move.",
     "masters_study": "Study selection",
-    "masters_study_info": "Subset with at least 3 estimated minutes per player and 20 plies. Uses the same time and length filters as Elite 2400+.",
+    "masters_study_info": "Two titled players with no rating minimum. At least 3 estimated minutes per player and 20 plies.",
     "masters_source": "Source and CC0 license",
     "api_sub": "Each JSON file lists available packages, download links and SHA-256 checksums for verifying file integrity.",
     "api_tag": "INTEGRATION",
@@ -491,28 +493,49 @@ async function loadBroadcastMaster(catalog) {
 
 
 async function loadMasters() {
-  const res = await fetch("masters.json", {cache: "no-cache"});
-  if (!res.ok) throw new Error("Missing Masters catalog");
-  const catalog = await res.json();
-  if (catalog.source !== 'lichess_elite_masters' || catalog.license !== 'CC0-1.0') throw new Error('Invalid catalog');
-  const prefix = 'https://github.com/orlsm87/arcana-chess-data/releases/download/elite-masters-2026-11/';
+  const response = await fetch("elite.json", {cache: "no-cache"});
+  if (!response.ok) throw new Error("Missing Elite catalog");
+  const index = await response.json();
+  if (index.source !== "lichess_elite") throw new Error("Invalid catalog");
+  const legacy = !Object.keys(index.months).length;
+  if (legacy) {
+    const pilot = await (await fetch("masters.json", {cache: "no-cache"})).json();
+    if (pilot.source !== "lichess_elite_masters") throw new Error("Invalid pilot");
+    index.months[pilot.month] = pilot;
+    document.getElementById("elite-index").href = "masters.json";
+  }
+  const months = Object.keys(index.months).sort().reverse();
+  const picker = document.getElementById("elite-month");
   function render() {
-    for (const key of ['all','study']) {
-      const panel = document.getElementById('masters-' + key);
-      const entry = catalog.editions[key];
-      const name = 'arcana_elite_masters_2026-11' + (key === 'study' ? '_180s' : '');
-      panel.querySelector('.tally').textContent = formatNumber(entry.included) +
-        (currentLang === 'es' ? ' partidas' : ' games');
-      for (const [style,ext,label] of [['primary','.db.zst','SQLite ZST'],['secondary','.pgn.zip','PGN ZIP']]) {
-        const file = entry.files[name+ext];
-        if (file.download_url !== prefix+name+ext) throw new Error('Wrong asset');
-        const link = panel.querySelector('.btn-'+style);
+    const month = picker.value || months[0];
+    const entry = index.months[month];
+    if (!/^\d{4}-(0[1-9]|1[012])$/.test(month) || entry.month !== month ||
+        entry.license !== "CC0-1.0") throw new Error("Invalid month");
+    const date = new Intl.DateTimeFormat(currentLang, {month:"long", year:"numeric", timeZone:"UTC"});
+    picker.replaceChildren(...months.map(m => new Option(date.format(new Date(m + "-01T00:00:00Z")), m)));
+    picker.value = month;
+    const tag = (legacy ? "elite-masters-" : "elite-") + month;
+    const prefix = "https://github.com/orlsm87/arcana-chess-data/releases/download/" + tag + "/";
+    for (const key of legacy ? ["all","study"] : ["elite","all","study"]) {
+      const panel = document.getElementById("masters-" + key);
+      const edition = entry.editions[key];
+      const name = key === "elite" ? "arcana_lichess_elite_" + month :
+        "arcana_elite_masters_" + month + (key === "study" ? "_180s" : "");
+      panel.querySelector(".tally").textContent = formatNumber(edition.included) +
+        (currentLang === "es" ? " partidas" : " games");
+      for (const [style,ext,label] of [["primary",".db.zst","SQLite ZST"],["secondary",".pgn.zip","PGN ZIP"]]) {
+        const file = edition.files[name+ext];
+        if (file.download_url !== prefix+name+ext) throw new Error("Wrong asset");
+        const link = panel.querySelector(".btn-"+style);
         link.href = file.download_url;
-        link.textContent = label + ' · ' + (file.bytes / 1048576).toFixed(1) + ' MiB';
+        link.textContent = label + " · " + (file.bytes / 1048576).toFixed(1) + " MiB";
       }
+      panel.hidden = false;
     }
-    document.querySelector('.masters-grid').hidden = false;
+    document.getElementById("elite-picker").hidden = false;
+    document.querySelector(".masters-grid").hidden = false;
   }
   render();
-  document.addEventListener('studio-language', render);
+  picker.addEventListener("change", render);
+  document.addEventListener("studio-language", render);
 }
