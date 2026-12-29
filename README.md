@@ -9,6 +9,12 @@ Una biblioteca de partidas para Arcana Chess Studio y otros programas de ajedrez
 | [Arcana Elite 2400+](https://orlsm87.github.io/arcana-chess-data/#masters) | Ambos jugadores con rating Lichess de 2400 o más | [Proceso mensual y formatos](ELITE.md) |
 | [Arcana Elite Masters](https://orlsm87.github.io/arcana-chess-data/#masters) | Dos titulados sin mínimo de rating, todos los ritmos o selección de estudio | [SQLite y PGN](https://orlsm87.github.io/arcana-chess-data/#masters) |
 
+### Arcana Chess Studio y Arcana UCI Engine
+
+Arcana Chess Data prepara colecciones de partidas. La licencia [MIT](LICENSE) cubre el código de este proyecto. Cada colección conserva las condiciones de su fuente.
+
+En Mac, Arcana Chess Studio 1.0 (build 25) utiliza Arcana UCI Engine 1.1, un programa independiente basado en [Stockfish](https://stockfishchess.org/about/) bajo GPLv3. El código fuente del motor se puede guardar desde **Acerca de → Licencias de software** en esa compilación. El motor y la interfaz se mantienen en repositorios separados de esta biblioteca.
+
 [Procedencia de Lichess Broadcasts, licencia y uso local](BROADCASTS.md)
 
 Cada colección se distribuye por separado. La licencia MIT del código no otorga derechos sobre las partidas de terceros.
