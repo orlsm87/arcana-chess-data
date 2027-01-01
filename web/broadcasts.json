@@ -83,9 +83,10 @@
     "2026-08",
     "2026-09",
     "2026-10",
-    "2026-11"
+    "2026-11",
+    "2026-12"
   ],
-  "latest": "2026-11",
+  "latest": "2026-12",
   "license": "CC-BY-SA-4.0",
   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
   "months": {
@@ -2474,10 +2475,40 @@
         "raw": 36537,
         "variant": 3522
       }
+    },
+    "2026-12": {
+      "attribution": "Lichess Broadcasts · https://database.lichess.org/#broadcasts\nCC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/\nArcana Chess Data seleccionó partidas estándar con resultado, validó la línea principal, eliminó variantes y comentarios, normalizó PGN y creó índices SQLite.\n",
+      "files": {
+        "arcana_lichess_broadcasts_2026-12.db.zst": {
+          "bytes": 12195786,
+          "download_url": "https://github.com/orlsm87/arcana-chess-data/releases/download/broadcasts-2026-12-990784db2a03/arcana_lichess_broadcasts_2026-12.db.zst",
+          "sha256": "bf75d830ea0553ba691cb17f58b21a6daecb9e7fadf8621243397364164ef62a"
+        },
+        "arcana_lichess_broadcasts_2026-12.pgn.zip": {
+          "bytes": 11094066,
+          "download_url": "https://github.com/orlsm87/arcana-chess-data/releases/download/broadcasts-2026-12-990784db2a03/arcana_lichess_broadcasts_2026-12.pgn.zip",
+          "sha256": "241b4bf99bdc998b1fc9c5308c1df4622587453f13c4d71d5e41f93fcf01aa84"
+        }
+      },
+      "games": 36543,
+      "license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "month": "2026-12",
+      "origin": "https://database.lichess.org/broadcast/lichess_db_broadcast_2026-12.pgn.zst",
+      "source": "lichess_broadcasts",
+      "source_sha256": "990784db2a030f9be9ad11816a7bf02e3611320ccc02f17088b0f7b7acf177c6",
+      "stats": {
+        "included": 36543,
+        "incomplete": 1227,
+        "invalid": 216,
+        "position": 1,
+        "raw": 38945,
+        "variant": 958
+      }
     }
   },
   "origin": "https://database.lichess.org/#broadcasts",
   "source": "lichess_broadcasts",
-  "total_games": 1202658,
+  "total_games": 1239201,
   "version": "1.0"
 }
