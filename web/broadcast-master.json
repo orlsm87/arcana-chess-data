@@ -3,7 +3,7 @@
   "license": "CC-BY-SA-4.0",
   "attribution": "Lichess Broadcasts · https://database.lichess.org/#broadcasts\nCC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/\nArcana Chess Data seleccionó partidas estándar con resultado, validó la línea principal, eliminó variantes y comentarios, normalizó PGN y creó índices SQLite.\n",
   "origin": "https://database.lichess.org/#broadcasts",
-  "revision": "a91f950bbfa33473bd67e489ce8004a11cd9983bee5957031617e4ded330483e",
+  "revision": "94547c1fea7b62696e77f6276830036a22f65e7ec8017edcbc84fbe3baaa7e50",
   "months": [
     "2020-01",
     "2020-02",
@@ -87,15 +87,16 @@
     "2026-08",
     "2026-09",
     "2026-10",
-    "2026-11"
+    "2026-11",
+    "2026-12"
   ],
-  "games": 1202658,
-  "month": "SQLite · 2020-01 – 2026-11 (83)",
+  "games": 1239201,
+  "month": "SQLite · 2020-01 – 2026-12 (84)",
   "files": {
     "arcana_lichess_broadcasts_master.db.zst": {
-      "bytes": 374715585,
-      "sha256": "04103c938262e47c3eb47c9fcb50390d1228009da0e03ade5bbc580e740cbca0",
-      "download_url": "https://github.com/orlsm87/arcana-chess-data/releases/download/lichess-master-a91f950bbfa33473/arcana_lichess_broadcasts_master.db.zst"
+      "bytes": 386739509,
+      "sha256": "93197e525e6b4ffa9386574c505c4a6abe02c3d5b719a5ce9284551ceb8abb5d",
+      "download_url": "https://github.com/orlsm87/arcana-chess-data/releases/download/lichess-master-94547c1fea7b6269/arcana_lichess_broadcasts_master.db.zst"
     }
   }
 }
